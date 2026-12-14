@@ -29,10 +29,10 @@ Files
 
 Defines the top-level ``Pedigree`` message — the primary exchange unit.
 
-Key messages:
-
-- ``Pedigree`` — contains ``id``, ``index_patients``, ``individuals``, ``relationships``, ``status``, ``narrative``, ``date``
+- ``Pedigree`` — ``id``, ``index_patients``, ``individuals``, ``relationships``, ``status``, ``narrative``, ``date``
 - ``PedigreeStatus`` enum — ``ACTIVE``, ``COMPLETED``, ``RETIRED``
+
+``date`` is a string holding an ISO 8601 date or date-time of whatever precision is known (``YYYY``, ``YYYY-MM``, ``YYYY-MM-DD`` or a full date-time).
 
 
 ``individual.proto``
@@ -40,12 +40,13 @@ Key messages:
 
 Defines the ``Individual`` and ``ExternalIdentifier`` messages.
 
-Key messages:
-
-- ``Individual`` — all demographic fields plus ``egg_parent_individual_id`` / ``sperm_parent_individual_id`` and an embedded list of ``ExternalIdentifier``
+- ``Individual`` — the demographic fields, ``life_status``, the two parent fields ``egg_parent_individual_id`` and ``sperm_parent_individual_id``, and an embedded list of ``ExternalIdentifier``
 - ``ExternalIdentifier`` — links an individual to a record in an external system (EHR, Phenopacket store, etc.)
 - ``SexAssignedAtBirth`` enum — ``ASSIGNED_MALE``, ``ASSIGNED_FEMALE``, ``NOT_ASSIGNED_AT_BIRTH``
 - ``GenderIdentity`` enum — ``MAN``, ``WOMAN``, ``NONBINARY_GENDER_DIVERSE``, ``OTHER_GENDER``
+- ``LifeStatus`` enum — ``ALIVE``, ``DECEASED``
+
+The two parent fields are the only way to state egg and sperm parentage. ``date_of_birth`` is a string holding an ISO 8601 date (``YYYY``, ``YYYY-MM`` or ``YYYY-MM-DD``).
 
 
 ``relationship.proto``
@@ -53,9 +54,7 @@ Key messages:
 
 Defines the ``Relationship`` message.
 
-Key messages:
-
-- ``Relationship`` — links two individuals via ``biological_relationship`` (KIN biological subset), ``social_legal_relationship`` (KIN social subset), ``twin_group``, and ``consanguinity`` fields
+- ``Relationship`` — links two individuals via ``biological_relationship`` and ``social_legal_relationship`` (each a list of ``Coding``, restricted to a declared subset of KIN), ``twin_group``, ``consanguinity`` and ``consanguinity_note``
 - ``TwinType`` enum — ``MONOZYGOTIC``, ``DIZYGOTIC``
 
 
@@ -64,11 +63,12 @@ Key messages:
 
 Defines shared types used across all messages.
 
-Key messages:
+- ``Coding`` — a coded term with its code system and version: ``code``, ``label``, ``system``, ``version``. Used for relationship terms.
+- ``OntologyClass`` — an ``{id, label}`` pair for other coded terms (e.g., HANCESTRO terms)
+- ``TimeElement`` — an age, age range, gestational age, ontology class, timestamp or interval
+- ``Age``, ``AgeRange``, ``GestationalAge``, ``TimeInterval``
 
-- ``OntologyClass`` — a ``{id, label}`` pair for coded terms (e.g., KIN terms, HANCESTRO terms)
-- ``TimeElement`` — flexible time representation (timestamp, Age, AgeRange, GestationalAge, or OntologyClass); mirrors `Phenopackets' TimeElement <https://phenopacket-schema.readthedocs.io/en/latest/time-element.html>`_
-- ``Age``, ``AgeRange``, ``GestationalAge``
+``OntologyClass``, ``TimeElement``, ``Age``, ``AgeRange``, ``GestationalAge`` and ``TimeInterval`` have the same fields, field numbers and types as the `Phenopackets v2 messages <https://github.com/phenopackets/phenopacket-schema/blob/master/src/main/proto/phenopackets/schema/v2/core/base.proto>`_ of the same name.
 
 
 Using the Schema
@@ -84,10 +84,42 @@ Compile the proto files with the `protoc <https://github.com/protocolbuffers/pro
       ga4gh/pedigree/v1/relationship.proto \
       ga4gh/pedigree/v1/base.proto
 
-JSON serialization follows the standard `proto3 JSON mapping <https://developers.google.com/protocol-buffers/docs/proto3#json>`_. Field names in JSON use lowerCamelCase by convention (e.g., ``indexPatients``, ``sexAssignedAtBirth``).
+JSON serialization follows the standard `proto3 JSON mapping <https://developers.google.com/protocol-buffers/docs/proto3#json>`_. Field names in JSON use lowerCamelCase by convention (e.g., ``indexPatients``, ``sexAssignedAtBirth``, ``eggParentIndividualId``); parsers also accept the proto field names. Enum values are written by name (e.g., ``"ASSIGNED_FEMALE"``).
+
+``scripts/check_examples.py`` compiles the schema and parses every documented example against it; see :doc:`examples`.
+
+The schema cannot express every rule a valid Pedigree follows (required fields, references that resolve, which KIN terms each field accepts). Those rules are listed in :doc:`validation`.
+
+
+Reserved field numbers
+======================
+
+Some fields changed type while v1 was in draft. Where reusing the field number would let an old payload be decoded as the wrong value, the field took a new number and the old one is reserved:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 20 50
+
+   * - Field
+     - Reserved number
+     - Reason
+   * - ``Individual.deceased``
+     - 8
+     - Replaced by ``life_status`` (field 12). ``deceased = true`` and ``ALIVE = 1`` are the same bytes on the wire.
+   * - ``Individual.date_of_birth``
+     - 5
+     - Was a ``TimeElement``; now a string (field 13).
+   * - ``Relationship.twin_group``
+     - 5
+     - Was a repeated ``TwinType``; now a single value (field 8).
+   * - ``Pedigree.date``
+     - 7
+     - Was a ``google.protobuf.Timestamp``; now a string (field 8).
+
+A protobuf payload does not say which schema wrote it. v1 is not compatible on the wire with the pre-release schema in ``pedigree-tools`` or with earlier v1 drafts, so systems that exchange Pedigrees agree on the schema version out of band.
 
 
 Relationship to Phenopackets
 ============================
 
-The Pedigree v1 proto schema is designed to sit alongside Phenopackets v2. Individuals in a ``Pedigree`` can be linked to their corresponding ``Phenopacket`` or FHIR ``Patient`` records via ``ExternalIdentifier``. The ``TimeElement`` and ``OntologyClass`` base types are intentionally compatible with their Phenopackets equivalents to facilitate joint use.
+The Pedigree v1 proto schema is designed to sit alongside Phenopackets v2. Individuals in a ``Pedigree`` can be linked to their corresponding ``Phenopacket`` or FHIR ``Patient`` records via ``ExternalIdentifier``. The base types listed above are identical to their Phenopackets equivalents, so a ``TimeElement`` or ``OntologyClass`` written by one can be read by the other. Dates in a Pedigree are strings, not ``TimeElement`` values, because the Phenopackets timestamp cannot hold a partial date.
