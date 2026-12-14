@@ -1,7 +1,9 @@
 // Shared base types for the GA4GH Pedigree Standard v1.
 //
-// Modeled on the phenopacket-schema base types:
-// https://github.com/ga4gh/phenopacket-schema/tree/master/src/main/proto/phenopackets/schema/v2
+// OntologyClass, Age, AgeRange, GestationalAge, TimeInterval and TimeElement
+// have the same fields, field numbers and types as the messages of the same
+// name in Phenopackets v2:
+// https://github.com/phenopackets/phenopacket-schema/blob/master/src/main/proto/phenopackets/schema/v2/core/base.proto
 
 syntax = "proto3";
 
@@ -10,6 +12,8 @@ package org.ga4gh.pedigree.v1;
 option java_package = "org.ga4gh.pedigree.v1";
 option java_multiple_files = true;
 option go_package = "github.com/ga4gh/pedigree/v1";
+
+import "google/protobuf/timestamp.proto";
 
 // A representation of a term in an ontology or vocabulary.
 message OntologyClass {
@@ -55,16 +59,26 @@ message GestationalAge {
   int32 days = 2;
 }
 
-// A flexible time element mirroring Phenopackets' TimeElement to allow
-// pedigree age fields to interoperate with phenopacket data.
-// Exactly one of the fields should be set.
+// A period between two points in time.
+message TimeInterval {
+  google.protobuf.Timestamp start = 1;
+  google.protobuf.Timestamp end = 2;
+}
+
+// A time element with the same fields, field numbers and types as the
+// Phenopackets v2 TimeElement, so that the two are interchangeable on the wire
+// and in JSON. Exactly one of the fields is set.
+//
+// In a Pedigree it is used for Individual.age. Dates in a Pedigree
+// (Individual.date_of_birth, Pedigree.date) are strings that can hold a
+// partial date, which the timestamp field here cannot.
 message TimeElement {
   oneof element {
-    // An ISO 8601 timestamp or partial date (YYYY, YYYY-MM, or YYYY-MM-DD).
-    string timestamp = 1;
-    Age age = 2;
-    AgeRange age_range = 3;
-    GestationalAge gestational_age = 4;
-    OntologyClass ontology_class = 5;
+    GestationalAge gestational_age = 6;
+    Age age = 1;
+    AgeRange age_range = 2;
+    OntologyClass ontology_class = 3;
+    google.protobuf.Timestamp timestamp = 4;
+    TimeInterval interval = 5;
   }
 }
