@@ -44,7 +44,7 @@ message Relationship {
   // Examples: isBiologicalMotherOf [KIN:027], isBiologicalFatherOf [KIN:028],
   // isGestationalCarrierOf [KIN:005], isOvumDonorOf [KIN:038],
   // isSpermDonorOf [KIN:039].
-  // Should be consistent with egg_parent_id / sperm_parent_id on Individual.
+  // Should be consistent with egg_parent_individual_id / sperm_parent_individual_id on Individual.
   repeated Coding biological_relationship = 3;
 
   // Zero or more social or legal relationships from the KIN social subset.

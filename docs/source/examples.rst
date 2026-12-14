@@ -30,8 +30,8 @@ A basic family trio consists of one male parent, one female parent, and a proban
     - id: FATHER
       sex_assigned_at_birth: assigned male
     - id: CHILD
-      egg_parent: MOTHER
-      sperm_parent: FATHER
+      egg_parent_individual_id: MOTHER
+      sperm_parent_individual_id: FATHER
   relationships:
     - individual: MOTHER
       relative: CHILD
@@ -63,11 +63,11 @@ The relationship between twins (TWIN1 and TWIN2) can be represented by adding an
     - id: FATHER
       sex_assigned_at_birth: assigned male
     - id: TWIN1
-      egg_parent: MOTHER
-      sperm_parent: FATHER
+      egg_parent_individual_id: MOTHER
+      sperm_parent_individual_id: FATHER
     - id: TWIN2
-      egg_parent: MOTHER
-      sperm_parent: FATHER
+      egg_parent_individual_id: MOTHER
+      sperm_parent_individual_id: FATHER
   relationships:
     - individual: MOTHER
       relative: TWIN1
@@ -107,8 +107,8 @@ Adoption
     - id: FATHER
       sex_assigned_at_birth: assigned male
     - id: CHILD
-      egg_parent: BIOLOGICAL_MOTHER
-      sperm_parent: FATHER
+      egg_parent_individual_id: BIOLOGICAL_MOTHER
+      sperm_parent_individual_id: FATHER
   relationships:
     - individual: ADOPTIVE_MOTHER
       relative: CHILD
@@ -143,8 +143,8 @@ IVF
     - id: FATHER
       sex_assigned_at_birth: assigned male
     - id: CHILD
-      egg_parent: EGG_DONOR
-      sperm_parent: FATHER
+      egg_parent_individual_id: EGG_DONOR
+      sperm_parent_individual_id: FATHER
   relationships:
     - individual: EGG_DONOR
       relative: CHILD
@@ -177,8 +177,8 @@ A pedigree where the parents are first cousins can flag the consanguineous relat
     - id: PARENT_A
     - id: PARENT_B
     - id: CHILD
-      egg_parent: PARENT_A
-      sperm_parent: PARENT_B
+      egg_parent_individual_id: PARENT_A
+      sperm_parent_individual_id: PARENT_B
   relationships:
     - individual: PARENT_A
       relative: CHILD
@@ -225,34 +225,34 @@ Complete cancer family
       deceased: true
     - id: "5"
       sex_assigned_at_birth: assigned female
-      egg_parent: "2"
-      sperm_parent: "1"
+      egg_parent_individual_id: "2"
+      sperm_parent_individual_id: "1"
     - id: "6"
       sex_assigned_at_birth: assigned female
-      egg_parent: "2"
-      sperm_parent: "1"
+      egg_parent_individual_id: "2"
+      sperm_parent_individual_id: "1"
     - id: "7"
       sex_assigned_at_birth: assigned male
-      egg_parent: "2"
-      sperm_parent: "1"
+      egg_parent_individual_id: "2"
+      sperm_parent_individual_id: "1"
     - id: "8"
       sex_assigned_at_birth: assigned female
-      egg_parent: "4"
-      sperm_parent: "3"
+      egg_parent_individual_id: "4"
+      sperm_parent_individual_id: "3"
     - id: "9"
       sex_assigned_at_birth: assigned male
-      egg_parent: "4"
-      sperm_parent: "3"
+      egg_parent_individual_id: "4"
+      sperm_parent_individual_id: "3"
     - id: "10"
       sex_assigned_at_birth: assigned female
     - id: "11"
       sex_assigned_at_birth: assigned female
-      egg_parent: "4"
-      sperm_parent: "3"
+      egg_parent_individual_id: "4"
+      sperm_parent_individual_id: "3"
     - id: "12"
       sex_assigned_at_birth: assigned female
-      egg_parent: "4"
-      sperm_parent: "3"
+      egg_parent_individual_id: "4"
+      sperm_parent_individual_id: "3"
     - id: "13"
       sex_assigned_at_birth: assigned male
     - id: "14"

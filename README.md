@@ -31,7 +31,7 @@ Current version: **v1 (draft)**
 - `populationDescriptors` → `population_descriptors` (snake_case rename)
 - `karyotypicSex` removed (represented in linked genotypic data)
 - `affected` removed (represented in linked phenotypic data)
-- `egg_parent` and `sperm_parent` added (gamete-provider shorthand)
+- `egg_parent_individual_id` and `sperm_parent_individual_id` added (gamete-provider shorthand)
 
 **ExternalIdentifier** (new)
 - Links an Individual to identifiers in external systems (EHR, Phenopackets, etc.)

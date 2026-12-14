@@ -65,12 +65,12 @@ message Individual {
   // Pedigree-internal ID of the individual who provided the egg
   // (genetic maternal parent). Should be consistent with the
   // biological_relationship entries in the Relationship collection.
-  string egg_parent_id = 9;
+  string egg_parent_individual_id = 9;
 
   // Pedigree-internal ID of the individual who provided the sperm
   // (genetic paternal parent). Should be consistent with the
   // biological_relationship entries in the Relationship collection.
-  string sperm_parent_id = 10;
+  string sperm_parent_individual_id = 10;
 
   // Zero or more external identifiers linking this individual to records
   // in external systems (e.g., EHR patient IDs, Phenopacket IDs).

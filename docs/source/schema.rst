@@ -42,7 +42,7 @@ Defines the ``Individual`` and ``ExternalIdentifier`` messages.
 
 Key messages:
 
-- ``Individual`` — all demographic fields plus ``egg_parent_id`` / ``sperm_parent_id`` and an embedded list of ``ExternalIdentifier``
+- ``Individual`` — all demographic fields plus ``egg_parent_individual_id`` / ``sperm_parent_individual_id`` and an embedded list of ``ExternalIdentifier``
 - ``ExternalIdentifier`` — links an individual to a record in an external system (EHR, Phenopacket store, etc.)
 - ``SexAssignedAtBirth`` enum — ``ASSIGNED_MALE``, ``ASSIGNED_FEMALE``, ``NOT_ASSIGNED_AT_BIRTH``
 - ``GenderIdentity`` enum — ``MAN``, ``WOMAN``, ``NONBINARY_GENDER_DIVERSE``, ``OTHER_GENDER``

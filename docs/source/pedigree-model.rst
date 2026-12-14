@@ -58,10 +58,10 @@ The **Individual** concept represents an individual person or patient who is a m
    * - deceased
      - 0..1
      - The presumed/accepted life status of the individual as of the pedigree collection date
-   * - egg_parent
+   * - egg_parent_individual_id
      - 0..1
      - Identifier of the individual who provided the egg (genetic maternal parent); should be consistent with the biological relationship tree
-   * - sperm_parent
+   * - sperm_parent_individual_id
      - 0..1
      - Identifier of the individual who provided the sperm (genetic paternal parent); should be consistent with the biological relationship tree
 
@@ -117,7 +117,7 @@ The *Relationship* concept represents the relationship that one individual has t
      - Identifier of the relative ``Individual``; equivalent to the Biolink "object"
    * - biological_relationship
      - 0..*
-     - One or more biological relationships from the KIN biological subset (e.g., ``isBiologicalMotherOf`` [egg + gestation], ``isBiologicalFatherOf`` [sperm], ``isGestationalCarrierOf``, ``isOvumDonorOf``, ``isSpermDonorOf``). Should be consistent with ``egg_parent`` / ``sperm_parent`` fields on ``Individual``.
+     - One or more biological relationships from the KIN biological subset (e.g., ``isBiologicalMotherOf`` [egg + gestation], ``isBiologicalFatherOf`` [sperm], ``isGestationalCarrierOf``, ``isOvumDonorOf``, ``isSpermDonorOf``). Should be consistent with ``egg_parent_individual_id`` / ``sperm_parent_individual_id`` fields on ``Individual``.
    * - social_legal_relationship
      - 0..*
      - One or more social/legal relationships from the KIN social subset (e.g., ``isAdoptiveParentOf``, ``isFosterParentOf``, ``isStepParentOf``). See the `KIN Ontology <http://purl.org/ga4gh/kin.owl>`_.

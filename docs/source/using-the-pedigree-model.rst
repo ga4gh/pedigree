@@ -54,10 +54,10 @@ The pedigree model provides two complementary mechanisms for encoding how indivi
 Tree-based fields
 ------------------
 
-The **tree-based fields** are ``egg_parent`` and ``sperm_parent`` on the ``Individual`` concept. Each field holds the identifier of another individual in the pedigree:
+The **tree-based fields** are ``egg_parent_individual_id`` and ``sperm_parent_individual_id`` on the ``Individual`` concept. Each field holds the identifier of another individual in the pedigree:
 
-- ``egg_parent`` — the individual who contributed the egg (genetic maternal parent).
-- ``sperm_parent`` — the individual who contributed the sperm (genetic paternal parent).
+- ``egg_parent_individual_id`` — the individual who contributed the egg (genetic maternal parent).
+- ``sperm_parent_individual_id`` — the individual who contributed the sperm (genetic paternal parent).
 
 Together these two fields encode the core biological parent-child tree directly on each individual. They are compact, unambiguous, and machine-traversable — a complete biological family tree can be represented with no ``Relationship`` records at all.
 
@@ -76,11 +76,11 @@ Relationship-based fields express relationships that the tree-based fields canno
 Preference and Precedence
 --------------------------
 
-#. **Prefer tree-based fields for biological parentage.** Set ``egg_parent`` and ``sperm_parent`` whenever the biological parents are known. This is the minimal, canonical representation of the biological tree.
+#. **Prefer tree-based fields for biological parentage.** Set ``egg_parent_individual_id`` and ``sperm_parent_individual_id`` whenever the biological parents are known. This is the minimal, canonical representation of the biological tree.
 
 #. **Use relationship-based fields in addition or as an alternative** when tree-based fields are insufficient (e.g., to record a gestational carrier, a social relationship, or an extended-family link).
 
-#. **The two representations must be consistent.** If both ``egg_parent`` on an ``Individual`` and a corresponding ``biological_relationship`` on a ``Relationship`` are present for the same pair, they must agree. **When in doubt, the tree-based field takes precedence.**
+#. **The two representations must be consistent.** If both ``egg_parent_individual_id`` on an ``Individual`` and a corresponding ``biological_relationship`` on a ``Relationship`` are present for the same pair, they must agree. **When in doubt, the tree-based field takes precedence.**
 
 
 Direction of Relationships
