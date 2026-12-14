@@ -59,7 +59,7 @@ The **Individual** concept represents an individual person or patient who is a m
    * - age
      - ``TimeElement``
      - 0..1
-     - Age of the individual: an age, an age range, a gestational age, or an ontology class for an estimated age. ``TimeElement`` is the same message as `Phenopackets' TimeElement <https://phenopacket-schema.readthedocs.io/en/latest/time-element.html#rsttimeelement>`_.
+     - Age of the individual as of the pedigree ``date`` or, for an individual whose ``life_status`` is ``DECEASED``, age at death: an age, an age range, a gestational age, or an ontology class for an estimated age. ``TimeElement`` is the same message as `Phenopackets' TimeElement <https://phenopacket-schema.readthedocs.io/en/latest/time-element.html#rsttimeelement>`_.
    * - population_descriptors
      - ``OntologyClass``
      - 0..*

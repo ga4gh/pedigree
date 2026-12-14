@@ -65,9 +65,10 @@ message Individual {
   string date_of_birth = 13;
   reserved 5;
 
-  // Age of the individual. Use Age, AgeRange, GestationalAge or an ontology
-  // class (e.g., an HPO age-of-onset term). The timestamp and interval
-  // members of TimeElement are not used for an age.
+  // Age of the individual as of the pedigree date or, for an individual whose
+  // life_status is DECEASED, age at death. Use Age, AgeRange, GestationalAge
+  // or an ontology class (e.g., an HPO age-of-onset term). The timestamp and
+  // interval members of TimeElement are not used for an age.
   TimeElement age = 6;
 
   // Ancestry, ethnicity, race, or population descriptors.

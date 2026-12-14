@@ -94,6 +94,8 @@ A ``Relationship`` between two individuals holds the facts that the parent field
 - ``twin_group`` — the zygosity of two individuals from the same multiple birth.
 - ``consanguinity`` and ``consanguinity_note``.
 
+The egg parent is assumed to have carried the pregnancy. When someone else did, that person is linked to the child with ``isGestationalCarrierOf``.
+
 Each of the two term fields accepts only a subset of the :doc:`KIN Ontology <kin>`. KIN remains a complete vocabulary of family relations, but its parent, child, sibling, grandparent, cousin and donor terms are **not valid** in a ``Relationship``, because the tree already states those facts. :doc:`kin` lists the valid terms.
 
 .. note::
