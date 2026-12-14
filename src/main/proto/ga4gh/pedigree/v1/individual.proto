@@ -62,14 +62,20 @@ message Individual {
   // pedigree collection date.
   optional bool deceased = 8;
 
-  // Pedigree-internal ID of the individual who provided the egg
-  // (genetic maternal parent). Should be consistent with the
-  // biological_relationship entries in the Relationship collection.
+  // Id of the Individual, in this pedigree, who provided the egg from which
+  // this individual was conceived (the egg parent).
+  //
+  // This field is the only way to state egg parentage in a Pedigree. It is
+  // never repeated as a term on a Relationship. Siblings, grandparents,
+  // cousins and every other biological relative by descent are derived from
+  // this field and sperm_parent_individual_id.
   string egg_parent_individual_id = 9;
 
-  // Pedigree-internal ID of the individual who provided the sperm
-  // (genetic paternal parent). Should be consistent with the
-  // biological_relationship entries in the Relationship collection.
+  // Id of the Individual, in this pedigree, who provided the sperm from which
+  // this individual was conceived (the sperm parent).
+  //
+  // This field is the only way to state sperm parentage in a Pedigree. It is
+  // never repeated as a term on a Relationship.
   string sperm_parent_individual_id = 10;
 
   // Zero or more external identifiers linking this individual to records

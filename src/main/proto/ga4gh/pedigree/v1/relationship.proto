@@ -25,30 +25,41 @@ enum TwinType {
 // A Relationship represents the relationship(s) that one Individual has to
 // another Individual within a Pedigree.
 //
-// Relationship terms come from the KIN Ontology (http://purl.org/ga4gh/kin.owl).
-// Biological relationships are drawn from the KIN biological subset; social and
-// legal relationships from the KIN social subset.
+// Egg and sperm parentage are not stated here. They are stated only with
+// egg_parent_individual_id and sperm_parent_individual_id on Individual, and
+// siblings, grandparents, cousins and other relatives by descent are derived
+// from those two fields. A Relationship holds what the parent fields cannot:
+// other biological facts (gestational carrier, mitochondrial donor), social
+// and legal relationships, twin type and consanguinity.
 //
-// Direction: only one of the two directions needs to be stated. Symmetric
-// relationships (twin_group, partner) can be stated in either direction.
+// Relationship terms come from the KIN Ontology (http://purl.org/ga4gh/kin.owl).
+// Each field accepts only the subset of KIN that the ontology declares for it
+// with an oboInOwl:inSubset annotation.
+//
+// Two individuals have at most one Relationship between them, whichever of
+// the two is written as `individual`. Every term on a Relationship reads from
+// `individual` to `relative`. Symmetric terms (for example isPartnerOf) and
+// twin_group have no direction.
 message Relationship {
-  // Required. Pedigree-internal ID of the subject Individual
-  // (Biolink "subject").
+  // Required. Id of the subject Individual in this pedigree (Biolink
+  // "subject").
   string individual = 1;
 
-  // Required. Pedigree-internal ID of the relative Individual
-  // (Biolink "object").
+  // Required. Id of the relative Individual in this pedigree (Biolink
+  // "object").
   string relative = 2;
 
-  // Zero or more biological relationships from the KIN biological subset.
-  // Examples: isBiologicalMotherOf [KIN:027], isBiologicalFatherOf [KIN:028],
-  // isGestationalCarrierOf [KIN:005], isOvumDonorOf [KIN:038],
-  // isSpermDonorOf [KIN:039].
-  // Should be consistent with egg_parent_individual_id / sperm_parent_individual_id on Individual.
+  // Zero or more biological relationships. Only terms in the KIN subset
+  // pedigree_biological_relationship are valid:
+  // isGestationalCarrierOf [KIN:005] and isMitochondrialDonorOf [KIN:029].
+  // Parent, sibling, grandparent, cousin and donor terms are not valid here.
   repeated Coding biological_relationship = 3;
 
-  // Zero or more social or legal relationships from the KIN social subset.
-  // Examples: isAdoptiveParentOf [KIN:022], isFosterParentOf, isStepParentOf.
+  // Zero or more social or legal relationships. Only terms in the KIN subset
+  // pedigree_social_legal_relationship are valid: isSocialLegalRelativeOf
+  // [KIN:019] and the active terms under it, for example isAdoptiveParentOf
+  // [KIN:022], isFosterParentOf [KIN:021], isStepParentOf [KIN:023] and
+  // isPartnerOf [KIN:026].
   repeated Coding social_legal_relationship = 4;
 
   // Twinning relationship type(s) between the two individuals.
