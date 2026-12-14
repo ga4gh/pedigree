@@ -32,6 +32,7 @@ Current version: **v1 (draft)**
 - `dateOfBirth` → `date_of_birth`: an ISO 8601 date string that can be partial (`YYYY`, `YYYY-MM`, `YYYY-MM-DD`)
 - `populationDescriptors` → `population_descriptors`; each entry needs an `id` and a `label`
 - `deceased` → `life_status` (enum `LifeStatus`: `ALIVE`, `DECEASED`)
+- `LifeStatus` also has `IN_UTERO`, for a pregnancy in progress (proposed, under review)
 - `karyotypicSex` removed (represented in linked genotypic data)
 - `affected` removed (represented in linked phenotypic data)
 - `egg_parent_individual_id` and `sperm_parent_individual_id` added: the only way to state egg and sperm parentage

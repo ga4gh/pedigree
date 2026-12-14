@@ -35,6 +35,9 @@ enum LifeStatus {
   LIFE_STATUS_UNSPECIFIED = 0;
   ALIVE = 1;
   DECEASED = 2;
+  // Proposed, under review. A pregnancy in progress as of the pedigree
+  // collection date.
+  IN_UTERO = 3;
 }
 
 // An Individual represents a person who is a member of the pedigree.

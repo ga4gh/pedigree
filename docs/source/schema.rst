@@ -45,6 +45,7 @@ Defines the ``Individual`` and ``ExternalIdentifier`` messages.
 - ``SexAssignedAtBirth`` enum — ``ASSIGNED_MALE``, ``ASSIGNED_FEMALE``, ``NOT_ASSIGNED_AT_BIRTH``
 - ``GenderIdentity`` enum — ``MAN``, ``WOMAN``, ``NONBINARY_GENDER_DIVERSE``, ``OTHER_GENDER``
 - ``LifeStatus`` enum — ``ALIVE``, ``DECEASED``
+- ``LifeStatus`` also has ``IN_UTERO`` (proposed, under review)
 
 The two parent fields are the only way to state egg and sperm parentage. ``date_of_birth`` is a string holding an ISO 8601 date (``YYYY``, ``YYYY-MM`` or ``YYYY-MM-DD``).
 

@@ -83,6 +83,10 @@ The **Individual** concept represents an individual person or patient who is a m
      - 0..*
      - Identifiers of this individual in external systems (e.g., an EHR or a Phenopacket store)
 
+.. note:: Proposed, under review
+
+   ``life_status`` has a third value, ``IN_UTERO``, for a pregnancy in progress as of the pedigree collection date. It has no equivalent in the code systems of :ref:`enum-mappings`.
+
 Siblings, grandparents, cousins and every other biological relative by descent are derived from ``egg_parent_individual_id`` and ``sperm_parent_individual_id``. They are never stated a second time on a ``Relationship``. See :doc:`using-the-pedigree-model`.
 
 .. note::
