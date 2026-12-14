@@ -15,11 +15,12 @@ option go_package = "github.com/ga4gh/pedigree/v1";
 
 import "google/protobuf/timestamp.proto";
 
-// A representation of a term in an ontology or vocabulary.
+// A representation of a term in an ontology or vocabulary. Both fields are
+// required, as in Phenopackets.
 message OntologyClass {
-  // A CURIE identifier (e.g., "HANCESTRO:0005").
+  // Required. A CURIE identifier (e.g., "HANCESTRO:0005").
   string id = 1;
-  // Human-readable label for the term (e.g., "European").
+  // Required. Human-readable label for the term (e.g., "European ancestry").
   string label = 2;
 }
 
@@ -30,15 +31,16 @@ message OntologyClass {
 // `code` and `label` use the same field numbers as `id` and `label` of
 // OntologyClass.
 message Coding {
-  // The code, as a CURIE (e.g., "KIN:022").
+  // Required. The code, as a CURIE (e.g., "KIN:022").
   string code = 1;
   // Human-readable label for the code (e.g., "isAdoptiveParentOf").
   string label = 2;
-  // The code system the code belongs to, as a URI. For KIN this is the
-  // ontology IRI, "http://purl.org/ga4gh/kin.owl".
+  // Required. The code system the code belongs to, as a URI. For KIN this is
+  // the ontology IRI, "http://purl.org/ga4gh/kin.owl".
   string system = 3;
-  // The version of the code system the code was taken from. For KIN this is
-  // the value of owl:versionInfo in the ontology header (e.g., "2026-12-14").
+  // Required. The version of the code system the code was taken from. For
+  // KIN this is the value of owl:versionInfo in the ontology header
+  // (e.g., "2026-12-14").
   string version = 4;
 }
 
