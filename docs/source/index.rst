@@ -15,6 +15,7 @@ Welcome to the technical documentation for the GA4GH Pedigree Standard!
    schema
    kin
    using-the-pedigree-model
+   validation
    examples
    tooling
    implementations
