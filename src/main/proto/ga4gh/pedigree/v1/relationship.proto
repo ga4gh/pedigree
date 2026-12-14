@@ -1,9 +1,9 @@
 // Relationship message for the GA4GH Pedigree Standard v1.
 //
 // The v0.1 single `relation` field (one KIN term) has been replaced by separate
-// `biological_relationship` and `social_relationship` repeated fields, allowing
-// independent multi-valued representation of biological and social/legal
-// relationship types between two individuals.
+// `biological_relationship` and `social_legal_relationship` repeated fields,
+// allowing independent multi-valued representation of biological and
+// social/legal relationship types between two individuals.
 
 syntax = "proto3";
 
@@ -49,7 +49,7 @@ message Relationship {
 
   // Zero or more social or legal relationships from the KIN social subset.
   // Examples: isAdoptiveParentOf [KIN:022], isFosterParentOf, isStepParentOf.
-  repeated OntologyClass social_relationship = 4;
+  repeated OntologyClass social_legal_relationship = 4;
 
   // Twinning relationship type(s) between the two individuals.
   // Values: MONOZYGOTIC, DIZYGOTIC.

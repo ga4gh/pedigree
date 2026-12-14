@@ -36,10 +36,10 @@ KIN terms are divided into two top-level subsets that map directly onto the two 
      - ``biological_relationship``
      - ``isBiologicalParentOf``, ``isBiologicalMotherOf``, ``isGestationalCarrierOf``, ``isSpermDonorOf``, ``isBiologicalSiblingOf``, ``isBiologicalGrandparentOf``
    * - ``KIN:019 isSocialLegalRelativeOf``
-     - ``social_relationship``
+     - ``social_legal_relationship``
      - ``isAdoptiveParentOf``, ``isFosterParentOf``, ``isStepParentOf``, ``isSocialLegalParentalSiblingOf``, ``isPartnerOf``
 
-A ``Relationship`` may have values in both fields simultaneously — for example, a gestational carrier (``biological_relationship: isGestationalCarrierOf``) who later formally adopts the child (``social_relationship: isAdoptiveParentOf``).
+A ``Relationship`` may have values in both fields simultaneously — for example, a gestational carrier (``biological_relationship: isGestationalCarrierOf``) who later formally adopts the child (``social_legal_relationship: isAdoptiveParentOf``).
 
 For the full list of KIN terms and their definitions, see the `KIN ontology documentation <https://github.com/GA4GH-Pedigree-Standard/family_history_terminology>`_.
 
@@ -126,7 +126,7 @@ An adoptive relationship alongside a gestational one (two separate relationship 
        biological_relationship:
          - id: KIN:005
            label: isGestationalCarrierOf
-       social_relationship:
+       social_legal_relationship:
          - id: KIN:022
            label: isAdoptiveParentOf
 

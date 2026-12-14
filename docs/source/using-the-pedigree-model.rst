@@ -66,10 +66,10 @@ Together these two fields encode the core biological parent-child tree directly 
 Relationship-based fields
 --------------------------
 
-The **relationship-based fields** are ``biological_relationship`` and ``social_relationship`` on the ``Relationship`` concept. Each field holds one or more typed relationship terms drawn from the :doc:`KIN Ontology <kin>`:
+The **relationship-based fields** are ``biological_relationship`` and ``social_legal_relationship`` on the ``Relationship`` concept. Each field holds one or more typed relationship terms drawn from the :doc:`KIN Ontology <kin>`:
 
 - ``biological_relationship`` — biological relationships beyond simple parentage: gestational carriers, sperm or egg donors, mitochondrial donors, biological siblings, grandparents, cousins, etc.
-- ``social_relationship`` — social or legal relationships: adoptive parents, foster parents, step-parents, step-siblings, partners, etc.
+- ``social_legal_relationship`` — social or legal relationships: adoptive parents, foster parents, step-parents, step-siblings, partners, etc.
 
 Relationship-based fields express relationships that the tree-based fields cannot: non-parental biological relationships, social/legal relationships, extended-family relationships, and cases where multiple relationship types apply simultaneously to the same pair of individuals (e.g., a gestational carrier who later adopts the child).
 
@@ -109,7 +109,7 @@ Because of this inherent flexibility in the way that relationships can be descri
 Biological vs. Social Relationships
 -------------------------------------
 
-The ``biological_relationship`` and ``social_relationship`` fields can each hold multiple values, allowing the model to simultaneously represent distinct relationship types for the same pair of individuals. For example, a gestational carrier (``biological_relationship: isGestationalCarrierOf``) who later formally adopts the child (``social_relationship: isAdoptiveParentOf``) can be expressed on a single ``Relationship`` record without conflating the two.
+The ``biological_relationship`` and ``social_legal_relationship`` fields can each hold multiple values, allowing the model to simultaneously represent distinct relationship types for the same pair of individuals. For example, a gestational carrier (``biological_relationship: isGestationalCarrierOf``) who later formally adopts the child (``social_legal_relationship: isAdoptiveParentOf``) can be expressed on a single ``Relationship`` record without conflating the two.
 
 See :doc:`kin` for guidance on which KIN terms belong in each field.
 

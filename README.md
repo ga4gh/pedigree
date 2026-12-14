@@ -39,7 +39,7 @@ Current version: **v1 (draft)**
 **Relationship**
 - `relation` (single KIN term) replaced by:
   - `biological_relationship` (0..*) — KIN biological subset
-  - `social_relationship` (0..*) — KIN social subset
+  - `social_legal_relationship` (0..*) — KIN social subset
 - `twin_group` added (monozygotic / dizygotic)
 - `consanguinity` and `consanguinity_note` added
 

@@ -101,7 +101,7 @@ The **ExternalIdentifier** concept links an ``Individual`` to their identifier(s
 Relationship
 ------------
 
-The *Relationship* concept represents the relationship that one individual has to another individual. The single ``relation`` field from v0.1 has been replaced by separate ``biological_relationship`` and ``social_relationship`` fields to allow independent, multi-valued representation of each relationship type.
+The *Relationship* concept represents the relationship that one individual has to another individual. The single ``relation`` field from v0.1 has been replaced by separate ``biological_relationship`` and ``social_legal_relationship`` fields to allow independent, multi-valued representation of each relationship type.
 
 .. list-table::
    :header-rows: 1
@@ -118,7 +118,7 @@ The *Relationship* concept represents the relationship that one individual has t
    * - biological_relationship
      - 0..*
      - One or more biological relationships from the KIN biological subset (e.g., ``isBiologicalMotherOf`` [egg + gestation], ``isBiologicalFatherOf`` [sperm], ``isGestationalCarrierOf``, ``isOvumDonorOf``, ``isSpermDonorOf``). Should be consistent with ``egg_parent`` / ``sperm_parent`` fields on ``Individual``.
-   * - social_relationship
+   * - social_legal_relationship
      - 0..*
      - One or more social/legal relationships from the KIN social subset (e.g., ``isAdoptiveParentOf``, ``isFosterParentOf``, ``isStepParentOf``). See the `KIN Ontology <http://purl.org/ga4gh/kin.owl>`_.
    * - twin_group
@@ -135,7 +135,7 @@ The *Relationship* concept represents the relationship that one individual has t
 
    **Removed from v0.1:**
 
-   - ``relation`` — replaced by the combination of ``biological_relationship`` and ``social_relationship`` to allow separate, multi-valued representation of biological and social/legal relationship types.
+   - ``relation`` — replaced by the combination of ``biological_relationship`` and ``social_legal_relationship`` to allow separate, multi-valued representation of biological and social/legal relationship types.
 
 
 Pedigree

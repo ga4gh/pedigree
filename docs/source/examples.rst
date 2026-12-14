@@ -112,7 +112,7 @@ Adoption
   relationships:
     - individual: ADOPTIVE_MOTHER
       relative: CHILD
-      social_relationship:
+      social_legal_relationship:
         - id: KIN:022
           label: isAdoptiveParentOf
     - individual: BIOLOGICAL_MOTHER

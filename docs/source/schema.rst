@@ -55,7 +55,7 @@ Defines the ``Relationship`` message.
 
 Key messages:
 
-- ``Relationship`` — links two individuals via ``biological_relationship`` (KIN biological subset), ``social_relationship`` (KIN social subset), ``twin_group``, and ``consanguinity`` fields
+- ``Relationship`` — links two individuals via ``biological_relationship`` (KIN biological subset), ``social_legal_relationship`` (KIN social subset), ``twin_group``, and ``consanguinity`` fields
 - ``TwinType`` enum — ``MONOZYGOTIC``, ``DIZYGOTIC``
 
 
