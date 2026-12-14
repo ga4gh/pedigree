@@ -28,6 +28,15 @@ enum GenderIdentity {
   OTHER_GENDER = 4;
 }
 
+// The presumed or accepted life status of an individual as of the pedigree
+// collection date. Records status only: cause, manner and mechanism of death
+// belong in linked records.
+enum LifeStatus {
+  LIFE_STATUS_UNSPECIFIED = 0;
+  ALIVE = 1;
+  DECEASED = 2;
+}
+
 // An Individual represents a person who is a member of the pedigree.
 // Detailed clinical and genetic data (e.g., diagnoses, variants) are expected
 // to be represented in linked standards such as Phenopackets or HL7 FHIR and
@@ -58,9 +67,14 @@ message Individual {
   // OntologyClass.label when a coded term is not available.
   repeated OntologyClass population_descriptors = 7;
 
-  // Whether the individual is presumed or known to be deceased as of the
-  // pedigree collection date.
-  optional bool deceased = 8;
+  // The presumed or accepted life status of the individual as of the pedigree
+  // collection date.
+  //
+  // Field 8 held `optional bool deceased` in earlier drafts. It is reserved so
+  // that an old `deceased: true` is never decoded as a LifeStatus value.
+  LifeStatus life_status = 12;
+  reserved 8;
+  reserved "deceased";
 
   // Id of the Individual, in this pedigree, who provided the egg from which
   // this individual was conceived (the egg parent).
