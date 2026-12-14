@@ -68,6 +68,7 @@ Defines shared types used across all messages.
 - ``OntologyClass`` — an ``{id, label}`` pair for other coded terms (e.g., HANCESTRO terms)
 - ``TimeElement`` — an age, age range, gestational age, ontology class, timestamp or interval
 - ``Age``, ``AgeRange``, ``GestationalAge``, ``TimeInterval``
+- ``DataAbsentReason`` enum (proposed, under review) — why a value is missing, using codes of the HL7 data-absent-reason code system. Fields that can carry a reason have a companion ``<field>_absent_reason``, in a ``oneof`` with the field.
 
 ``OntologyClass``, ``TimeElement``, ``Age``, ``AgeRange``, ``GestationalAge`` and ``TimeInterval`` have the same fields, field numbers and types as the `Phenopackets v2 messages <https://github.com/phenopackets/phenopacket-schema/blob/master/src/main/proto/phenopackets/schema/v2/core/base.proto>`_ of the same name.
 

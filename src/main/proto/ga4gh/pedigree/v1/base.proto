@@ -44,6 +44,34 @@ message Coding {
   string version = 4;
 }
 
+// Proposed, under review.
+//
+// Why a value is missing. Each value corresponds to one code of the HL7 code
+// system http://terminology.hl7.org/CodeSystem/data-absent-reason; the code is
+// given in each comment. The other codes of that system are not used.
+//
+// A field that is absent with no reason given is valid and means that nothing
+// was recorded.
+enum DataAbsentReason {
+  DATA_ABSENT_REASON_UNSPECIFIED = 0;
+  // "unknown": the value is expected to exist but is not known, and the
+  // source cannot say more.
+  DATA_ABSENT_REASON_UNKNOWN = 1;
+  // "asked-unknown": the source was asked and does not know the value.
+  DATA_ABSENT_REASON_ASKED_UNKNOWN = 2;
+  // "temp-unknown": the value is likely to become known, e.g. zygosity
+  // testing is pending.
+  DATA_ABSENT_REASON_TEMP_UNKNOWN = 3;
+  // "not-asked": the workflow did not ask for the value.
+  DATA_ABSENT_REASON_NOT_ASKED = 4;
+  // "asked-declined": the source was asked and declined to answer.
+  DATA_ABSENT_REASON_ASKED_DECLINED = 5;
+  // "masked": the value is withheld for privacy, security or legal reasons.
+  DATA_ABSENT_REASON_MASKED = 6;
+  // "not-applicable": no proper value exists.
+  DATA_ABSENT_REASON_NOT_APPLICABLE = 7;
+}
+
 // An age expressed in ISO 8601 duration format (e.g., "P30Y2M" for 30 years and 2 months).
 message Age {
   string iso8601duration = 1;

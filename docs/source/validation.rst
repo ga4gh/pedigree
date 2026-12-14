@@ -81,6 +81,14 @@ Formats
 #. ``Coding.system`` and ``ExternalIdentifier.external_id_system`` are URIs; ``ExternalIdentifier.external_system_endpoint`` is a URL.
 #. ``Individual.age`` does not use the ``timestamp`` or ``interval`` member of ``TimeElement``.
 
+Absent reasons
+--------------
+
+.. note:: Proposed, under review
+
+14. A field does not have both a value and an absent reason. The schema enforces this for every field whose value and absent reason are members of one ``oneof``; a JSON document that sets both does not parse. ``population_descriptors_absent_reason`` is checked separately: it is not set when ``population_descriptors`` has entries.
+#. An absent reason is one of the values of ``DataAbsentReason`` other than ``DATA_ABSENT_REASON_UNSPECIFIED``. See :doc:`pedigree-model`.
+
 
 Warnings
 ========

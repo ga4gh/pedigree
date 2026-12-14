@@ -1,0 +1,41 @@
+id: FAM7
+narrative: A GA4GH Pedigree that says why some values are missing
+date: "2026-11"
+index_patients:
+  - PROBAND
+individuals:
+  - id: PROBAND
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+    # The intake form has no question about gender identity.
+    gender_identity_absent_reason: DATA_ABSENT_REASON_NOT_ASKED
+    date_of_birth: "1990"
+    life_status: ALIVE
+    # Closed adoption: the proband was asked and does not know who her
+    # biological parents are. No individuals are recorded for them.
+    egg_parent_individual_id_absent_reason: DATA_ABSENT_REASON_ASKED_UNKNOWN
+    sperm_parent_individual_id_absent_reason: DATA_ABSENT_REASON_ASKED_UNKNOWN
+  - id: PARTNER
+    sex_assigned_at_birth: ASSIGNED_MALE
+    # Withheld by the sender.
+    name_absent_reason: DATA_ABSENT_REASON_MASKED
+    date_of_birth_absent_reason: DATA_ABSENT_REASON_MASKED
+    population_descriptors_absent_reason: DATA_ABSENT_REASON_ASKED_DECLINED
+  - id: TWIN1
+    egg_parent_individual_id: PROBAND
+    sperm_parent_individual_id: PARTNER
+  - id: TWIN2
+    egg_parent_individual_id: PROBAND
+    sperm_parent_individual_id: PARTNER
+relationships:
+  - individual: TWIN1
+    relative: TWIN2
+    # A twin pair whose zygosity test is pending.
+    twin_group_absent_reason: DATA_ABSENT_REASON_TEMP_UNKNOWN
+  - individual: PROBAND
+    relative: PARTNER
+    social_legal_relationship:
+      - code: "KIN:026"
+        label: isPartnerOf
+        system: "http://purl.org/ga4gh/kin.owl"
+        version: "2026-12-14"
+    consanguinity_absent_reason: DATA_ABSENT_REASON_ASKED_DECLINED

@@ -58,6 +58,7 @@ Current version: **v1 (draft)**
 **Shared types**
 - `Coding` added
 - `OntologyClass`, `TimeElement`, `Age`, `AgeRange`, `GestationalAge` and `TimeInterval` are identical to the Phenopackets v2 messages of the same name
+- `DataAbsentReason` added, with a companion `<field>_absent_reason` beside ten fields of `Individual` and `Relationship`, to say why a value is missing using HL7 data-absent-reason codes (proposed, under review)
 
 **Documentation and tooling**
 - New pages: validation rules, design decisions

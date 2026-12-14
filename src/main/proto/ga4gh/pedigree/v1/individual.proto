@@ -50,22 +50,37 @@ message Individual {
   // individual to a record elsewhere.
   string id = 1;
 
-  // Sex assigned at birth.
-  SexAssignedAtBirth sex_assigned_at_birth = 2;
+  // Each "presence" oneof below holds either a value or the reason the value
+  // is missing (proposed, under review). At most one of the two can be set.
 
-  // Presumed or reported gender identity.
-  GenderIdentity gender_identity = 3;
+  oneof sex_assigned_at_birth_presence {
+    // Sex assigned at birth.
+    SexAssignedAtBirth sex_assigned_at_birth = 2;
+    DataAbsentReason sex_assigned_at_birth_absent_reason = 14;
+  }
 
-  // Name of the individual.
-  string name = 4;
+  oneof gender_identity_presence {
+    // Presumed or reported gender identity.
+    GenderIdentity gender_identity = 3;
+    DataAbsentReason gender_identity_absent_reason = 15;
+  }
 
-  // Birth date of the individual, as an ISO 8601 date of whatever precision
-  // is known: "YYYY", "YYYY-MM" or "YYYY-MM-DD" (the lexical form of the FHIR
-  // date type).
-  //
-  // Field 5 held a TimeElement in earlier drafts, which also accepted an age,
-  // an age range or a gestational age. It is reserved.
-  string date_of_birth = 13;
+  oneof name_presence {
+    // Name of the individual.
+    string name = 4;
+    DataAbsentReason name_absent_reason = 16;
+  }
+
+  oneof date_of_birth_presence {
+    // Birth date of the individual, as an ISO 8601 date of whatever precision
+    // is known: "YYYY", "YYYY-MM" or "YYYY-MM-DD" (the lexical form of the
+    // FHIR date type).
+    //
+    // Field 5 held a TimeElement in earlier drafts, which also accepted an
+    // age, an age range or a gestational age. It is reserved.
+    string date_of_birth = 13;
+    DataAbsentReason date_of_birth_absent_reason = 17;
+  }
   reserved 5;
 
   // Age of the individual as of the pedigree date or, for an individual whose
@@ -79,30 +94,51 @@ message Individual {
   // label; free text without an identifier is not valid.
   repeated OntologyClass population_descriptors = 7;
 
-  // The presumed or accepted life status of the individual as of the pedigree
-  // collection date.
-  //
-  // Field 8 held `optional bool deceased` in earlier drafts. It is reserved so
-  // that an old `deceased: true` is never decoded as a LifeStatus value.
-  LifeStatus life_status = 12;
+  // The reason population_descriptors is empty (proposed, under review). A
+  // repeated field cannot be part of a oneof, so a validation rule requires
+  // that this is not set when population_descriptors has entries.
+  DataAbsentReason population_descriptors_absent_reason = 18;
+
+  oneof life_status_presence {
+    // The presumed or accepted life status of the individual as of the
+    // pedigree collection date. "Unknown" is stated with
+    // life_status_absent_reason, not with an enum value.
+    //
+    // Field 8 held `optional bool deceased` in earlier drafts. It is reserved
+    // so that an old `deceased: true` is never decoded as a LifeStatus value.
+    LifeStatus life_status = 12;
+    DataAbsentReason life_status_absent_reason = 19;
+  }
   reserved 8;
   reserved "deceased";
 
-  // Id of the Individual, in this pedigree, who provided the egg from which
-  // this individual was conceived (the egg parent).
-  //
-  // This field is the only way to state egg parentage in a Pedigree. It is
-  // never repeated as a term on a Relationship. Siblings, grandparents,
-  // cousins and every other biological relative by descent are derived from
-  // this field and sperm_parent_individual_id.
-  string egg_parent_individual_id = 9;
+  oneof egg_parent_presence {
+    // Id of the Individual, in this pedigree, who provided the egg from which
+    // this individual was conceived (the egg parent).
+    //
+    // This field is the only way to state egg parentage in a Pedigree. It is
+    // never repeated as a term on a Relationship. Siblings, grandparents,
+    // cousins and every other biological relative by descent are derived from
+    // this field and sperm_parent_individual_id.
+    string egg_parent_individual_id = 9;
+    // The reason no individual is recorded as the egg parent (e.g. the source
+    // was asked and does not know who it is). A parent who has to appear in
+    // the pedigree, because other relatives are linked through them, is
+    // recorded as an Individual instead, even if nothing else is known about
+    // them.
+    DataAbsentReason egg_parent_individual_id_absent_reason = 20;
+  }
 
-  // Id of the Individual, in this pedigree, who provided the sperm from which
-  // this individual was conceived (the sperm parent).
-  //
-  // This field is the only way to state sperm parentage in a Pedigree. It is
-  // never repeated as a term on a Relationship.
-  string sperm_parent_individual_id = 10;
+  oneof sperm_parent_presence {
+    // Id of the Individual, in this pedigree, who provided the sperm from
+    // which this individual was conceived (the sperm parent).
+    //
+    // This field is the only way to state sperm parentage in a Pedigree. It
+    // is never repeated as a term on a Relationship.
+    string sperm_parent_individual_id = 10;
+    // The reason no sperm parent is recorded.
+    DataAbsentReason sperm_parent_individual_id_absent_reason = 21;
+  }
 
   // Zero or more external identifiers linking this individual to records
   // in external systems (e.g., EHR patient IDs, Phenopacket IDs).

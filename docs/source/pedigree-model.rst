@@ -270,6 +270,95 @@ Shared types
     Exactly one of ``age`` (an ISO 8601 duration, e.g. ``P30Y2M``), ``age_range``, ``gestational_age`` (weeks, and days from 0 to 6), ``ontology_class``, ``timestamp`` or ``interval``. Same as the Phenopackets ``TimeElement``. For ``Individual.age``, ``timestamp`` and ``interval`` are not used.
 
 
+Why a value is missing
+======================
+
+.. note:: Proposed, under review
+
+   This section and the ``*_absent_reason`` fields are proposed and have not been confirmed by the group.
+
+A field that is absent means that nothing was recorded. That does not say why: "the workflow never asked" and "the family was asked and does not know" look the same, and the difference matters to whoever reads the pedigree next.
+
+A Pedigree can state the reason. Each field in the table below has a companion field named ``<field>_absent_reason``, which holds one value of ``DataAbsentReason``. The values are taken from the HL7 `data-absent-reason code system <https://www.hl7.org/fhir/R4/codesystem-data-absent-reason.html>`_ (``http://terminology.hl7.org/CodeSystem/data-absent-reason``), so no new vocabulary is introduced:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 18 42
+
+   * - ``DataAbsentReason`` value
+     - HL7 code
+     - Use in a Pedigree
+   * - ``DATA_ABSENT_REASON_UNKNOWN``
+     - ``unknown``
+     - The value is expected to exist but is not known, and the source cannot say more
+   * - ``DATA_ABSENT_REASON_ASKED_UNKNOWN``
+     - ``asked-unknown``
+     - The source was asked and does not know
+   * - ``DATA_ABSENT_REASON_TEMP_UNKNOWN``
+     - ``temp-unknown``
+     - The value is likely to become known, e.g. zygosity testing is pending
+   * - ``DATA_ABSENT_REASON_NOT_ASKED``
+     - ``not-asked``
+     - The workflow did not ask
+   * - ``DATA_ABSENT_REASON_ASKED_DECLINED``
+     - ``asked-declined``
+     - The source was asked and declined to answer
+   * - ``DATA_ABSENT_REASON_MASKED``
+     - ``masked``
+     - The value is withheld for privacy, security or legal reasons
+   * - ``DATA_ABSENT_REASON_NOT_APPLICABLE``
+     - ``not-applicable``
+     - No proper value exists
+
+The other codes of the HL7 code system (``unsupported``, ``as-text``, ``error`` and the codes under it, ``not-performed``, ``not-permitted``) are not used.
+
+The rules are:
+
+- A field has a value or an absent reason, never both. In the schema the two are members of one ``oneof``, so a message cannot hold both. ``population_descriptors`` is a list and cannot be part of a ``oneof``; for it the rule is a :doc:`validation rule <validation>`.
+- Giving a reason is optional. A field that is absent with no reason stays valid and means that nothing was recorded.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 16 36 48
+
+   * - Message
+     - Field with an absent reason
+     - Example of use
+   * - ``Individual``
+     - ``sex_assigned_at_birth``
+     - Not known for a distant relative
+   * - ``Individual``
+     - ``gender_identity``
+     - Not asked, or declined
+   * - ``Individual``
+     - ``name``
+     - Masked in a de-identified exchange
+   * - ``Individual``
+     - ``date_of_birth``
+     - Not known for an older generation; masked in a de-identified exchange
+   * - ``Individual``
+     - ``population_descriptors``
+     - Declined, or not known
+   * - ``Individual``
+     - ``life_status``
+     - "Unknown" life status. ``LifeStatus`` has no "unknown" value: use ``life_status_absent_reason``.
+   * - ``Individual``
+     - ``egg_parent_individual_id``, ``sperm_parent_individual_id``
+     - No individual is recorded as the parent: the source was not asked, or was asked and does not know (a closed adoption, an anonymous donor)
+   * - ``Relationship``
+     - ``twin_group``
+     - The two individuals are from the same multiple birth and their zygosity is not known, or testing is pending
+   * - ``Relationship``
+     - ``consanguinity``
+     - Not known, or declined
+
+An absent reason on a parent field and a placeholder individual say different things. A parent is recorded as an individual, even one about whom nothing else is known, when the parent has to appear in the pedigree, for example because other relatives are linked through them (see :doc:`using-the-pedigree-model`). An absent reason is used when no individual is recorded for the parent, and says why.
+
+The identifiers, ``Individual.age``, the relationship term fields and the fields of ``Pedigree`` have no absent reason. The class diagram above does not show the companion fields.
+
+In JSON the companion field is written like any other enum field, e.g. ``"genderIdentityAbsentReason": "DATA_ABSENT_REASON_NOT_ASKED"``. In FHIR the same codes are carried by the ``data-absent-reason`` extension; the mapping is defined in the FHIR Implementation Guide.
+
+
 .. _enum-mappings:
 
 Mapping of enumerated values to code systems

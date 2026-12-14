@@ -84,6 +84,17 @@ A three-generation family needs no ``Relationship`` records at all. Every siblin
    :language: yaml
 
 
+Missing values and why
+----------------------
+
+.. note:: Proposed, under review
+
+The proband was adopted in a closed adoption and does not know either biological parent. Her gender identity was not asked. Her partner's name and birth date are withheld. Their twins' zygosity test is pending, and the couple declined to say whether they are related by blood. Each of these is stated with an absent reason, so a receiver can tell them apart from fields that were simply not filled in:
+
+.. literalinclude:: examples/absent-reasons.yaml
+   :language: yaml
+
+
 .. _checking-examples:
 
 Checking the examples

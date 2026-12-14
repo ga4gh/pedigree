@@ -8,7 +8,8 @@ For each YAML file in docs/source/examples/ this script:
    with strict proto3 JSON rules (unknown fields and unknown enum values fail);
 3. checks the rules of docs/source/validation.rst that need no ontology:
    required fields, unique ids, references that resolve, no parent cycle, no
-   self-relationship, one Relationship per unordered pair, no repeated term;
+   self-relationship, one Relationship per unordered pair, no repeated term,
+   no absent reason beside a value;
 4. with --kin-owl, checks every relationship term against that copy of the
    KIN ontology: the code exists, is not deprecated, has the label given, and
    is in the subset declared for its field.
@@ -91,6 +92,10 @@ def check_rules(pedigree, kin):
         for descriptor in person.population_descriptors:
             if not descriptor.id or not descriptor.label:
                 problems.append(f"Individual {person.id!r}: a population descriptor needs both id and label")
+        # The other absent reasons share a oneof with their value, so the parser
+        # has already rejected a document that sets both.
+        if person.population_descriptors and person.population_descriptors_absent_reason:
+            problems.append(f"Individual {person.id!r}: population_descriptors has entries and an absent reason")
         for identifier in person.external_identifiers:
             if not (identifier.external_id and identifier.external_id_system and identifier.external_system_endpoint):
                 problems.append(f"Individual {person.id!r}: an external identifier is missing a required field")

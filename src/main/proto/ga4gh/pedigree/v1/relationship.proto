@@ -62,17 +62,30 @@ message Relationship {
   // isPartnerOf [KIN:026].
   repeated Coding social_legal_relationship = 4;
 
-  // Zygosity of the two individuals, when they are from the same multiple
-  // birth: MONOZYGOTIC or DIZYGOTIC. One value per pair. Triplets and higher
-  // multiples are recorded pair by pair, so a set can mix zygosities.
-  //
-  // Field 5 held a repeated TwinType in earlier drafts, which let one pair be
-  // both monozygotic and dizygotic. It is reserved.
-  TwinType twin_group = 8;
+  // Each "presence" oneof below holds either a value or the reason the value
+  // is missing (proposed, under review). At most one of the two can be set.
+
+  oneof twin_group_presence {
+    // Zygosity of the two individuals, when they are from the same multiple
+    // birth: MONOZYGOTIC or DIZYGOTIC. One value per pair. Triplets and
+    // higher multiples are recorded pair by pair, so a set can mix
+    // zygosities.
+    //
+    // Field 5 held a repeated TwinType in earlier drafts, which let one pair
+    // be both monozygotic and dizygotic. It is reserved.
+    TwinType twin_group = 8;
+    // The two individuals are from the same multiple birth and their
+    // zygosity is missing for this reason (e.g. testing is pending).
+    DataAbsentReason twin_group_absent_reason = 9;
+  }
   reserved 5;
 
-  // Whether a consanguineous relationship exists between the two individuals.
-  optional bool consanguinity = 6;
+  oneof consanguinity_presence {
+    // Whether a consanguineous relationship exists between the two
+    // individuals.
+    bool consanguinity = 6;
+    DataAbsentReason consanguinity_absent_reason = 10;
+  }
 
   // Free-text note providing additional detail about the consanguineous
   // relationship (e.g., "first cousins").
