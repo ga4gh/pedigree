@@ -84,6 +84,10 @@ Two fields on ``Individual`` each hold the ``id`` of another individual in the p
 
 A complete biological family tree needs no ``Relationship`` records at all.
 
+.. note:: Proposed, under review
+
+   There is no third parent field for the person who carried the pregnancy (no ``gestational_carrier_id``). Every person has exactly one egg parent and one sperm parent, so those two are fields. Anything that applies to only some people is a relationship term, and that includes having been carried by someone other than the egg parent: ``isGestationalCarrierOf`` in ``biological_relationship``.
+
 Relationship records: what the tree cannot hold
 -----------------------------------------------
 
