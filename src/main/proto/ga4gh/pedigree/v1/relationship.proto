@@ -45,11 +45,11 @@ message Relationship {
   // isGestationalCarrierOf [KIN:005], isOvumDonorOf [KIN:038],
   // isSpermDonorOf [KIN:039].
   // Should be consistent with egg_parent_id / sperm_parent_id on Individual.
-  repeated OntologyClass biological_relationship = 3;
+  repeated Coding biological_relationship = 3;
 
   // Zero or more social or legal relationships from the KIN social subset.
   // Examples: isAdoptiveParentOf [KIN:022], isFosterParentOf, isStepParentOf.
-  repeated OntologyClass social_legal_relationship = 4;
+  repeated Coding social_legal_relationship = 4;
 
   // Twinning relationship type(s) between the two individuals.
   // Values: MONOZYGOTIC, DIZYGOTIC.
