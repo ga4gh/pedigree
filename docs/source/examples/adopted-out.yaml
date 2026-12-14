@@ -1,0 +1,26 @@
+id: FAM8
+narrative: >-
+  A GA4GH Pedigree with placeholder individuals. The proband had a child who
+  was adopted out. She also reports a cousin, on an unknown side of the family.
+date: "2026-10-05"
+index_patients:
+  - PROBAND
+individuals:
+  - id: PROBAND
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+    date_of_birth: "1975"
+  - id: PARTNER
+    sex_assigned_at_birth: ASSIGNED_MALE
+  - id: CHILD
+    date_of_birth: "2004"
+    egg_parent_individual_id: PROBAND
+    sperm_parent_individual_id: PARTNER
+  # Placeholder: adopted out at birth. Only the link to the proband is known.
+  - id: CHILD_ADOPTED_OUT
+    egg_parent_individual_id: PROBAND
+  # Placeholder: a cousin who cannot be placed in the tree.
+  - id: COUSIN
+relationships:
+  # No terms: related, type not known.
+  - individual: PROBAND
+    relative: COUSIN

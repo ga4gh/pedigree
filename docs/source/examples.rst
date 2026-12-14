@@ -61,6 +61,19 @@ The child's egg and sperm parents are in the tree. The person who carried the pr
 This example also shows partial dates: the pedigree date is known to the month and the child's birth date to the year.
 
 
+Adopted out, and a relative who cannot be placed
+------------------------------------------------
+
+.. note:: Proposed, under review
+
+The proband had a child who was adopted out, and nothing else is known about that child. The child is a placeholder: an individual with an ``id`` and the parent field that places them in the tree. No adoptive parents are recorded, because none are known.
+
+The proband also reports a cousin without knowing on which side of the family. The cousin is a placeholder too, joined to the proband by a ``Relationship`` with no terms, which means "related, type not known":
+
+.. literalinclude:: examples/adopted-out.yaml
+   :language: yaml
+
+
 Consanguinity
 --------------
 

@@ -38,6 +38,7 @@ Current version: **v1 (draft)**
 - `egg_parent_individual_id` and `sperm_parent_individual_id` added: the only way to state egg and sperm parentage
 - `external_identifiers` added
 - `Individual.id` is defined as local to one pedigree
+- Placeholder individuals: a relative who is known to exist, and about whom nothing else is known, is an `Individual` with only an `id` (proposed, under review)
 
 **ExternalIdentifier** (new)
 - Links an Individual to identifiers in external systems (EHR, Phenopackets, etc.)

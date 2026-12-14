@@ -135,6 +135,23 @@ The same approach covers the other cases:
 
 When a reported relationship does not say enough to place the relative in the tree (for example, a cousin on an unknown side of the family), the capture system does not guess. It records the relative as an individual and states what is known in ``Pedigree.narrative``.
 
+Placeholder individuals
+~~~~~~~~~~~~~~~~~~~~~~~
+
+.. note:: Proposed, under review
+
+A **placeholder** is an ``Individual`` with an ``id`` and nothing else, apart from whatever parent fields place it in the tree. It stands for a person who is known to exist and about whom nothing else is known:
+
+- a child who was adopted out;
+- the generations between a proband and a known great-grandparent;
+- a relative on an unknown side of the family.
+
+Placeholders exist because a ``Relationship`` always joins two individuals of the pedigree: ``relative`` is required, and there is no way to state a relationship to someone who is not recorded.
+
+A placeholder who cannot be placed in the tree is joined to the family with a ``Relationship`` that has no terms. A ``Relationship`` with no ``biological_relationship`` and no ``social_legal_relationship`` is valid and means "related, type not known".
+
+A child who was adopted out needs nothing more than the placeholder: the parent fields state the biological link, and no adoptive parents are recorded unless they are known. See the example in :doc:`examples`.
+
 
 Direction of Relationships
 ==========================
