@@ -14,7 +14,6 @@ option java_package = "org.ga4gh.pedigree.v1";
 option java_multiple_files = true;
 option go_package = "github.com/ga4gh/pedigree/v1";
 
-import "google/protobuf/timestamp.proto";
 import "ga4gh/pedigree/v1/individual.proto";
 import "ga4gh/pedigree/v1/relationship.proto";
 
@@ -57,8 +56,13 @@ message Pedigree {
   // Free-text summary of the pedigree for human interpretation.
   string narrative = 6;
 
-  // The date the pedigree was collected or last updated.
-  // Partial dates (YYYY or YYYY-MM) should be expressed as a string in the
-  // narrative field; use this field for full ISO 8601 timestamps.
-  google.protobuf.Timestamp date = 7;
+  // The date the pedigree was collected or last updated, as an ISO 8601 date
+  // or date-time of whatever precision is known: "YYYY", "YYYY-MM",
+  // "YYYY-MM-DD", or a full date-time with a time zone offset such as
+  // "2022-06-23T14:30:00Z". This is the lexical form of the FHIR dateTime type.
+  //
+  // Field 7 held a google.protobuf.Timestamp in earlier drafts, which cannot
+  // hold a partial date. It is reserved.
+  string date = 8;
+  reserved 7;
 }
