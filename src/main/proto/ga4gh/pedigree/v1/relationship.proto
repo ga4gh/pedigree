@@ -15,7 +15,7 @@ option go_package = "github.com/ga4gh/pedigree/v1";
 
 import "ga4gh/pedigree/v1/base.proto";
 
-// Twinning type for a twin_group entry.
+// Zygosity of two individuals from the same multiple birth.
 enum TwinType {
   TWIN_TYPE_UNSPECIFIED = 0;
   MONOZYGOTIC = 1;
@@ -62,9 +62,14 @@ message Relationship {
   // isPartnerOf [KIN:026].
   repeated Coding social_legal_relationship = 4;
 
-  // Twinning relationship type(s) between the two individuals.
-  // Values: MONOZYGOTIC, DIZYGOTIC.
-  repeated TwinType twin_group = 5;
+  // Zygosity of the two individuals, when they are from the same multiple
+  // birth: MONOZYGOTIC or DIZYGOTIC. One value per pair. Triplets and higher
+  // multiples are recorded pair by pair, so a set can mix zygosities.
+  //
+  // Field 5 held a repeated TwinType in earlier drafts, which let one pair be
+  // both monozygotic and dizygotic. It is reserved.
+  TwinType twin_group = 8;
+  reserved 5;
 
   // Whether a consanguineous relationship exists between the two individuals.
   optional bool consanguinity = 6;
