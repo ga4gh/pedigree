@@ -51,6 +51,7 @@ Current version: **v1 (draft)**
 - Two individuals have at most one `Relationship` between them; every term reads from `individual` to `relative`
 - `twin_group` added (one of `MONOZYGOTIC`, `DIZYGOTIC` per pair)
 - `consanguinity` and `consanguinity_note` added
+- Donor conception: the donor is the child's egg or sperm parent, and `isGameteDonorOf` in `social_legal_relationship` states the donor role (proposed, under review)
 
 **Pedigree**
 - `indexPatients` → `index_patients` (snake_case rename)

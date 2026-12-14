@@ -83,6 +83,17 @@ The parents of the child are first cousins. The tree shows how: one parent of ea
    :language: yaml
 
 
+Donor conception
+----------------
+
+.. note:: Proposed, under review
+
+A child conceived by IVF with a donated egg and the father's sperm, and carried by a gestational carrier. The egg donor is the child's egg parent in the tree, and a social/legal relationship says that she is a donor. The carrier is linked with a biological relationship:
+
+.. literalinclude:: examples/donor-conception.yaml
+   :language: yaml
+
+
 Complete cancer family
 ---------------------------
 

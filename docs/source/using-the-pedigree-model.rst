@@ -106,6 +106,20 @@ Each of the two term fields accepts only a subset of the :doc:`KIN Ontology <kin
 
    Earlier drafts allowed biological parentage to be stated both ways, with the parent fields and with KIN terms on a ``Relationship``, and asked implementers to keep the two consistent. That rule is gone, because there is no longer a second representation.
 
+Donor conception
+~~~~~~~~~~~~~~~~
+
+.. note:: Proposed, under review
+
+A gamete donor is recorded in two parts, each stating a different fact:
+
+#. **Whose gamete it was** is a biological fact and goes in the tree: the donor is the child's ``egg_parent_individual_id`` or ``sperm_parent_individual_id``, like any other egg or sperm parent.
+#. **That the person is a donor**, and not a parent who intended to raise the child, is a social/legal fact: a ``Relationship`` from the donor to the child with ``isGameteDonorOf`` [KIN:222] in ``social_legal_relationship``. The same fact can be written from the child's side with the inverse, ``isDonorConceivedChildOf`` [KIN:223]. It is stated once.
+
+The term does not say which gamete was donated; the parent field does. A donor about whom nothing is known is still an individual in the pedigree, with only an ``id``, so that people conceived from the same donor share a parent in the tree.
+
+A gestational carrier is recorded as before, with ``isGestationalCarrierOf`` [KIN:005] in ``biological_relationship``. A parent who is not the child's egg or sperm parent is linked to the child with a social/legal term (see :doc:`decisions`). See the example in :doc:`examples`.
+
 Extended and unplaced relatives
 -------------------------------
 

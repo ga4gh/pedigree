@@ -99,6 +99,12 @@ The valid terms for each field are declared in the ontology itself: a term belon
    * - ``KIN:221``
      - ``isStepChildOf``
      - Inverse: ``KIN:023`` ``isStepParentOf``
+   * - ``KIN:222``
+     - ``isGameteDonorOf``
+     - Inverse: ``KIN:223`` ``isDonorConceivedChildOf``. Proposed, under review
+   * - ``KIN:223``
+     - ``isDonorConceivedChildOf``
+     - Inverse: ``KIN:222`` ``isGameteDonorOf``. Proposed, under review
    * - ``KIN:024``
      - ``isSiblingFigureOf``
      - Symmetric
@@ -181,7 +187,7 @@ Every other KIN term stays in the ontology and is **not** valid in either field.
    * - Multiple-birth sibling (monozygotic, polyzygotic)
      - ``twin_group``
    * - Sperm donor, ovum donor, surrogate ovum donor
-     - The parent fields state whose gamete it was
+     - The parent fields state whose gamete it was. That the person is a donor is stated with ``KIN:222`` ``isGameteDonorOf`` in ``social_legal_relationship`` (proposed, under review)
    * - Deprecated terms
      - Never valid
 

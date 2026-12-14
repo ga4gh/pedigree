@@ -1,0 +1,31 @@
+id: FAM9
+narrative: A GA4GH Pedigree of a child with an egg donor, a gestational carrier and a biological father
+date: "2022-06-23"
+individuals:
+  - id: EGG_DONOR
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+  - id: CARRIER
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+  - id: FATHER
+    sex_assigned_at_birth: ASSIGNED_MALE
+  - id: CHILD
+    # Whose gametes: stated in the tree.
+    egg_parent_individual_id: EGG_DONOR
+    sperm_parent_individual_id: FATHER
+relationships:
+  # The egg parent is a donor.
+  - individual: EGG_DONOR
+    relative: CHILD
+    social_legal_relationship:
+      - code: "KIN:222"
+        label: isGameteDonorOf
+        system: "http://purl.org/ga4gh/kin.owl"
+        version: "2026-12-14"
+  # Someone other than the egg parent carried the pregnancy.
+  - individual: CARRIER
+    relative: CHILD
+    biological_relationship:
+      - code: "KIN:005"
+        label: isGestationalCarrierOf
+        system: "http://purl.org/ga4gh/kin.owl"
+        version: "2026-12-14"
