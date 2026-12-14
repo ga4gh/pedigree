@@ -9,134 +9,263 @@ Kinship Ontology (KIN)
 The Kinship Ontology
 ========================
 
-`The Kinship Ontology (KIN) <https://github.com/GA4GH-Pedigree-Standard/family_history_terminology>`_ is a family relations ontology developed as part of the GA4GH Pedigree Standard project. It provides a structured, OWL-based vocabulary for recording the biological and social/legal relationships between individuals in a pedigree. KIN enables the use of an OWL reasoner to automatically validate a family history graph (e.g., detect cycles in the parent-child tree) and infer new relations (e.g., derive grandparent from two parent assertions).
+`The Kinship Ontology (KIN) <https://github.com/ga4gh/pedigree_family_history_terminology>`_ is a family relations ontology developed as part of the GA4GH Pedigree Standard project. It provides a structured, OWL-based vocabulary for the biological and social/legal relationships between people.
+
+With an OWL reasoner, KIN can check a set of asserted relations against its axioms (for example, a person cannot be both the biological parent and the biological child of another) and infer new relations (for example, a grandparent from two parent assertions). A reasoner does **not** find every structural error: a cycle of three people who are each asserted to be the parent of the next passes the consistency check. Cycle detection is a rule on the pedigree graph; see :doc:`validation`.
 
 The latest version of the ontology can be found at: http://purl.org/ga4gh/kin.owl.
 
-The ontology is open-source and managed at: https://github.com/GA4GH-Pedigree-Standard/family_history_terminology
+The ontology is open-source and managed at: https://github.com/ga4gh/pedigree_family_history_terminology
 
 .. note::
 
    We are working with colleagues to explore migrating KIN to the `Relations Ontology (RO) <https://github.com/oborel/obo-relations>`_.
 
 
-KIN Subsets and Pedigree Fields
-=================================
+Citing a KIN term in a Pedigree
+===============================
 
-KIN terms are divided into two top-level subsets that map directly onto the two relationship fields in the Pedigree model:
+A relationship term in a Pedigree is a ``Coding`` with four fields:
 
-.. list-table::
-   :header-rows: 1
-   :widths: 30 35 35
+.. code-block:: yaml
 
-   * - KIN subset root
-     - Pedigree field
-     - Examples
-   * - ``KIN:002 isBiologicalRelativeOf``
-     - ``biological_relationship``
-     - ``isBiologicalParentOf``, ``isBiologicalMotherOf``, ``isGestationalCarrierOf``, ``isSpermDonorOf``, ``isBiologicalSiblingOf``, ``isBiologicalGrandparentOf``
-   * - ``KIN:019 isSocialLegalRelativeOf``
-     - ``social_legal_relationship``
-     - ``isAdoptiveParentOf``, ``isFosterParentOf``, ``isStepParentOf``, ``isSocialLegalParentalSiblingOf``, ``isPartnerOf``
+   code: "KIN:022"
+   label: isAdoptiveParentOf
+   system: "http://purl.org/ga4gh/kin.owl"
+   version: "2026-12-14"
 
-A ``Relationship`` may have values in both fields simultaneously — for example, a gestational carrier (``biological_relationship: isGestationalCarrierOf``) who later formally adopts the child (``social_legal_relationship: isAdoptiveParentOf``).
+- ``code`` is the KIN identifier written as a CURIE: ``KIN_022`` in the ontology is ``KIN:022`` in a Pedigree.
+- ``system`` is the ontology IRI, ``http://purl.org/ga4gh/kin.owl``.
+- ``version`` is the KIN version the term was taken from. KIN has one version string, a release date in ``YYYY-MM-DD`` form, which is the ``owl:versionInfo`` of the ontology and the date in its version IRI.
 
-For the full list of KIN terms and their definitions, see the `KIN ontology documentation <https://github.com/GA4GH-Pedigree-Standard/family_history_terminology>`_.
+Some identifiers changed meaning between the pre-v1 ontology and KIN v1 (for example, ``KIN:017`` was a biological grandparent term and is now a social/legal one). The version is what tells a receiver how to read a term. The `KIN v1 migration table <https://github.com/ga4gh/pedigree_family_history_terminology/blob/main/docs/migration-to-v1.md>`_ lists every such change.
 
 
-Preferred Term Direction
-=========================
+KIN terms that are valid in a Pedigree
+======================================
 
-KIN terms are **directional**: they describe a relationship from the subject (``individual``) to the object (``relative``). KIN includes both a term and its logical inverse for many relationships (e.g., ``isBiologicalParentOf`` and ``isBiologicalChildOf``). Both directions are semantically valid. Follow the direction priority in :doc:`using-the-pedigree-model` (proband-ascending preferred, then downward/ancestor, then consistent within the pedigree) to choose which direction to assert.
+KIN is a complete vocabulary of family relations. A Pedigree uses only part of it, because egg and sperm parentage, and every relationship derived from them, are stated with the parent fields on ``Individual`` (see :doc:`using-the-pedigree-model`).
 
-The table below lists each asymmetric term alongside its KIN inverse. The "forward" column shows the downward/ancestor direction; the "inverse" column shows the term to use when recording from the descendant's perspective (e.g., a proband-ascending assertion).
+The valid terms for each field are declared in the ontology itself: a term belongs to a subset when it carries an ``oboInOwl:inSubset`` annotation naming that subset. A validator reads the subsets from the ontology version cited in the ``Coding``.
+
+``biological_relationship``: subset ``pedigree_biological_relationship``
+------------------------------------------------------------------------
 
 .. list-table::
    :header-rows: 1
-   :widths: 40 40 20
+   :widths: 14 40 46
 
-   * - Forward (downward / ancestor)
-     - Inverse (use proband-ascending or when needed)
-     - Notes
-   * - ``isBiologicalParentOf``
-     - ``isBiologicalChildOf``
-     -
-   * - ``isBiologicalMotherOf``
-     - *(no dedicated inverse)*
-     -
-   * - ``isBiologicalFatherOf``
-     - *(no dedicated inverse)*
-     -
-   * - ``isBiologicalGrandparentOf``
-     - ``isBiologicalGrandchildOf``
-     -
-   * - ``isBiologicalGreatGrandparentOf``
-     - ``isBiologicalGreatGrandchildOf``
-     -
-   * - ``isBiologicalParentalSiblingOf``
-     - ``isBiologicalNiblingOf``
-     -
-   * - ``isAdoptiveParentOf``
+   * - Code
+     - Label
+     - Direction
+   * - ``KIN:005``
+     - ``isGestationalCarrierOf``
+     - Directional, no inverse: always from the carrier to the child
+   * - ``KIN:029``
+     - ``isMitochondrialDonorOf``
+     - Directional, no inverse: always from the donor to the child
+
+``social_legal_relationship``: subset ``pedigree_social_legal_relationship``
+----------------------------------------------------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 14 40 46
+
+   * - Code
+     - Label
+     - Direction
+   * - ``KIN:019``
+     - ``isSocialLegalRelativeOf``
+     - Symmetric. The root term: use it when no more specific term applies (for example, relatives by marriage)
+   * - ``KIN:020``
+     - ``isParentFigureOf``
+     - Directional, no inverse
+   * - ``KIN:021``
+     - ``isFosterParentOf``
+     - Inverse: ``KIN:220`` ``isFosterChildOf``
+   * - ``KIN:022``
+     - ``isAdoptiveParentOf``
+     - Inverse: ``KIN:219`` ``isAdoptedChildOf``
+   * - ``KIN:023``
+     - ``isStepParentOf``
+     - Inverse: ``KIN:221`` ``isStepChildOf``
+   * - ``KIN:219``
      - ``isAdoptedChildOf``
-     -
-   * - ``isFosterParentOf``
+     - Inverse: ``KIN:022`` ``isAdoptiveParentOf``
+   * - ``KIN:220``
      - ``isFosterChildOf``
-     -
-   * - ``isStepParentOf``
+     - Inverse: ``KIN:021`` ``isFosterParentOf``
+   * - ``KIN:221``
      - ``isStepChildOf``
-     -
-   * - ``isSocialLegalParentalSiblingOf``
+     - Inverse: ``KIN:023`` ``isStepParentOf``
+   * - ``KIN:024``
+     - ``isSiblingFigureOf``
+     - Symmetric
+   * - ``KIN:025``
+     - ``isStepSiblingOf``
+     - Symmetric
+   * - ``KIN:056``
+     - ``isMaternalStepSiblingOf``
+     - Symmetric
+   * - ``KIN:057``
+     - ``isPaternalStepSiblingOf``
+     - Symmetric
+   * - ``KIN:026``
+     - ``isPartnerOf``
+     - Symmetric
+   * - ``KIN:050``
+     - ``isSeparatedPartnerOf``
+     - Symmetric
+   * - ``KIN:013``
+     - ``isSocialLegalParentalSiblingOf``
+     - Inverse: ``KIN:216`` ``isSocialLegalNiblingOf``
+   * - ``KIN:213``
+     - ``isSocialLegalMaternalParentalSiblingOf``
+     - Directional, no inverse. State the reverse with ``KIN:216``
+   * - ``KIN:214``
+     - ``isSocialLegalPaternalParentalSiblingOf``
+     - Directional, no inverse. State the reverse with ``KIN:216``
+   * - ``KIN:216``
      - ``isSocialLegalNiblingOf``
-     -
-   * - ``isSocialLegalGrandparentOf``
+     - Inverse: ``KIN:013`` ``isSocialLegalParentalSiblingOf``
+   * - ``KIN:014``
+     - ``isSocialLegalCousinOf``
+     - Symmetric
+   * - ``KIN:015``
+     - ``isSocialLegalMaternalCousinOf``
+     - Directional, no inverse, not symmetric: A's maternal cousin can be B's paternal cousin
+   * - ``KIN:016``
+     - ``isSocialLegalPaternalCousinOf``
+     - Directional, no inverse, not symmetric
+   * - ``KIN:017``
+     - ``isSocialLegalGrandparentOf``
+     - Inverse: ``KIN:217`` ``isSocialLegalGrandchildOf``
+   * - ``KIN:052``
+     - ``isSocialLegalMaternalGrandparentOf``
+     - Directional, no inverse. State the reverse with ``KIN:217``
+   * - ``KIN:053``
+     - ``isSocialLegalPaternalGrandparentOf``
+     - Directional, no inverse. State the reverse with ``KIN:217``
+   * - ``KIN:217``
      - ``isSocialLegalGrandchildOf``
-     -
-   * - ``isSocialLegalGreatGrandparentOf``
+     - Inverse: ``KIN:017`` ``isSocialLegalGrandparentOf``
+   * - ``KIN:018``
+     - ``isSocialLegalGreatGrandparentOf``
+     - Inverse: ``KIN:218`` ``isSocialLegalGreatGrandchildOf``
+   * - ``KIN:218``
      - ``isSocialLegalGreatGrandchildOf``
-     -
+     - Inverse: ``KIN:018`` ``isSocialLegalGreatGrandparentOf``
 
-**Why inverses exist:** Inverse terms are included in KIN to support cases where data has been collected from the descendant's perspective — for example, a proband report of "my grandmother is...". In that case, ``isBiologicalGrandchildOf`` is the natural term to use. An OWL reasoner will automatically infer the inverse direction from a single assertion, so there is no need to record both. Recording both directions for the same pair is redundant and should be avoided.
+A ``Relationship`` may have values in both fields at once — for example, a gestational carrier (``biological_relationship: isGestationalCarrierOf``) who later formally adopts the child (``social_legal_relationship: isAdoptiveParentOf``).
 
-See :doc:`using-the-pedigree-model` for the recommended direction priority (proband-ascending → downward → consistent).
+KIN terms that are not valid in a Pedigree
+------------------------------------------
 
-Sibling and partner relationships are **symmetric** (e.g., ``isBiologicalSiblingOf``, ``isPartnerOf``) and have no preferred direction — record them once in either direction.
+Every other KIN term stays in the ontology and is **not** valid in either field. The fact it would state has another home in the Pedigree:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 50 50
+
+   * - KIN terms
+     - In a Pedigree, state the fact with
+   * - Biological parent, mother, father, child; egg parent, sperm parent
+     - ``egg_parent_individual_id`` and ``sperm_parent_individual_id``
+   * - Biological sibling, full sibling, half sibling (maternal, paternal)
+     - Derived from shared parents in the tree
+   * - Biological grandparent, great-grandparent, grandchild, great-grandchild
+     - Derived from the tree
+   * - Biological parental sibling, nibling, cousin
+     - Derived from the tree
+   * - Multiple-birth sibling (monozygotic, polyzygotic)
+     - ``twin_group``
+   * - Sperm donor, ovum donor, surrogate ovum donor
+     - The parent fields state whose gamete it was
+   * - Deprecated terms
+     - Never valid
+
+
+Term Direction
+==============
+
+A KIN term describes a relationship from a subject (``individual``) to an object (``relative``). Every active KIN term is exactly one of three kinds, shown in the Direction column above:
+
+- **Symmetric.** The term means the same in both directions (``isPartnerOf``, ``isStepSiblingOf``). Record it once, with either individual as the subject.
+- **One of an inverse pair.** KIN has a term for each direction (``isAdoptiveParentOf`` and ``isAdoptedChildOf``). Both are valid. Record the relationship once, with the term that matches the direction of the record. A reasoner infers the other direction, so recording both is redundant and is not allowed.
+- **Directional with no inverse.** The term reads one way only (``isGestationalCarrierOf``, from the carrier to the child). The record's subject is fixed by the term.
+
+Inverse terms exist so that data collected from either person's point of view can be recorded as it was reported: a proband who says "my foster mother" is naturally recorded with ``isFosterChildOf``. See :doc:`using-the-pedigree-model` for the rules that apply to a ``Relationship`` record.
 
 
 Example Usage
 ==============
 
-The following example records a relationship where Individual B is the biological child of Individual A (egg + gestation), expressed in the preferred downward direction:
+An adoptive parent, A, and the adopted child, B, recorded from the parent's side:
 
 .. code-block:: yaml
 
    relationships:
      - individual: A
        relative: B
-       biological_relationship:
-         - id: KIN:027
-           label: isBiologicalMotherOf
-
-An adoptive relationship alongside a gestational one (two separate relationship records, or combined biological and social on the same record):
-
-.. code-block:: yaml
-
-   relationships:
-     - individual: A
-       relative: B
-       biological_relationship:
-         - id: KIN:005
-           label: isGestationalCarrierOf
        social_legal_relationship:
-         - id: KIN:022
+         - code: "KIN:022"
            label: isAdoptiveParentOf
+           system: "http://purl.org/ga4gh/kin.owl"
+           version: "2026-12-14"
 
-A sibling relationship (symmetric — direction does not matter):
+The same fact recorded from the child's side. A pedigree holds one of these two records, never both:
+
+.. code-block:: yaml
+
+   relationships:
+     - individual: B
+       relative: A
+       social_legal_relationship:
+         - code: "KIN:219"
+           label: isAdoptedChildOf
+           system: "http://purl.org/ga4gh/kin.owl"
+           version: "2026-12-14"
+
+A gestational carrier who later adopts the child: a biological term and a social/legal term on the same record, both reading from A to B:
+
+.. code-block:: yaml
+
+   relationships:
+     - individual: A
+       relative: B
+       biological_relationship:
+         - code: "KIN:005"
+           label: isGestationalCarrierOf
+           system: "http://purl.org/ga4gh/kin.owl"
+           version: "2026-12-14"
+       social_legal_relationship:
+         - code: "KIN:022"
+           label: isAdoptiveParentOf
+           system: "http://purl.org/ga4gh/kin.owl"
+           version: "2026-12-14"
+
+A partner relationship (symmetric — direction does not matter):
 
 .. code-block:: yaml
 
    relationships:
      - individual: B
        relative: C
-       biological_relationship:
-         - id: KIN:008
-           label: isFullsiblingOf
+       social_legal_relationship:
+         - code: "KIN:026"
+           label: isPartnerOf
+           system: "http://purl.org/ga4gh/kin.owl"
+           version: "2026-12-14"
+
+Siblings need no ``Relationship`` at all. B and C are full siblings because they have the same egg parent and the same sperm parent:
+
+.. code-block:: yaml
+
+   individuals:
+     - id: B
+       egg_parent_individual_id: MOTHER
+       sperm_parent_individual_id: FATHER
+     - id: C
+       egg_parent_individual_id: MOTHER
+       sperm_parent_individual_id: FATHER

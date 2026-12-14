@@ -24,7 +24,7 @@ The current list of compatible standards are:
 Phenopackets
 ------------
 
-The GA4GH Pedigree Standard v1 defines its own canonical :doc:`proto3 schema <schema>` (``org.ga4gh.pedigree.v1``), which is designed to sit alongside Phenopackets v2. Individuals in a ``Pedigree`` can be linked to their corresponding Phenopacket records via ``ExternalIdentifier``. The ``TimeElement`` and ``OntologyClass`` base types are intentionally compatible with their Phenopackets equivalents.
+The GA4GH Pedigree Standard v1 defines its own canonical :doc:`proto3 schema <schema>` (``org.ga4gh.pedigree.v1``), which is designed to sit alongside Phenopackets v2. Individuals in a ``Pedigree`` can be linked to their corresponding Phenopacket records via ``ExternalIdentifier``. The ``OntologyClass``, ``TimeElement``, ``Age``, ``AgeRange``, ``GestationalAge`` and ``TimeInterval`` base types have the same fields, field numbers and types as the Phenopackets v2 messages of the same name.
 
 For tools like Exomiser, it is possible to convert to PED format using pedigree-tools and ingest via a Phenopacket.
 
@@ -46,72 +46,129 @@ To learn more about FHIR, we recommend you check out the following resources: `H
 
 
 
-Tree-based vs. Relationship-based Fields
-==========================================
+Stating how individuals are related
+===================================
 
-The pedigree model provides two complementary mechanisms for encoding how individuals are connected. Understanding the distinction is important for producing consistent, interoperable pedigrees.
+The model has two places that say how individuals are connected. **Each fact goes in exactly one of them.**
 
-Tree-based fields
-------------------
+The test for this rule is a round trip: organization A sends a pedigree to organization B, B sends it back, and the two are equal. That only works when a fact cannot be written two ways.
 
-The **tree-based fields** are ``egg_parent_individual_id`` and ``sperm_parent_individual_id`` on the ``Individual`` concept. Each field holds the identifier of another individual in the pedigree:
+Parent fields: the biological tree
+----------------------------------
 
-- ``egg_parent_individual_id`` — the individual who contributed the egg (genetic maternal parent).
-- ``sperm_parent_individual_id`` — the individual who contributed the sperm (genetic paternal parent).
+Two fields on ``Individual`` each hold the ``id`` of another individual in the pedigree:
 
-Together these two fields encode the core biological parent-child tree directly on each individual. They are compact, unambiguous, and machine-traversable — a complete biological family tree can be represented with no ``Relationship`` records at all.
+- ``egg_parent_individual_id`` — the individual who provided the egg.
+- ``sperm_parent_individual_id`` — the individual who provided the sperm.
 
-**Tree-based fields should be used whenever biological parentage is known.** They are the preferred representation for the biological parent-child graph.
+**These two fields are the only way to state egg and sperm parentage.** Together they form the biological tree. Every biological relative by descent is *derived* from the tree and is never stated separately:
 
-Relationship-based fields
---------------------------
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
 
-The **relationship-based fields** are ``biological_relationship`` and ``social_legal_relationship`` on the ``Relationship`` concept. Each field holds one or more typed relationship terms drawn from the :doc:`KIN Ontology <kin>`:
+   * - Relative
+     - How it is derived from the parent fields
+   * - Biological parent, child
+     - The parent fields themselves
+   * - Full sibling
+     - Same egg parent and same sperm parent
+   * - Half sibling
+     - Exactly one parent in common (maternal: the egg parent; paternal: the sperm parent)
+   * - Grandparent, great-grandparent
+     - Parent of a parent, and so on up the tree
+   * - Parental sibling (aunt, uncle), nibling (niece, nephew)
+     - Sibling of a parent; child of a sibling
+   * - Cousin
+     - Child of a parent's sibling
 
-- ``biological_relationship`` — biological relationships beyond simple parentage: gestational carriers, sperm or egg donors, mitochondrial donors, biological siblings, grandparents, cousins, etc.
-- ``social_legal_relationship`` — social or legal relationships: adoptive parents, foster parents, step-parents, step-siblings, partners, etc.
+A complete biological family tree needs no ``Relationship`` records at all.
 
-Relationship-based fields express relationships that the tree-based fields cannot: non-parental biological relationships, social/legal relationships, extended-family relationships, and cases where multiple relationship types apply simultaneously to the same pair of individuals (e.g., a gestational carrier who later adopts the child).
+Relationship records: what the tree cannot hold
+-----------------------------------------------
 
-Preference and Precedence
---------------------------
+A ``Relationship`` between two individuals holds the facts that the parent fields cannot express:
 
-#. **Prefer tree-based fields for biological parentage.** Set ``egg_parent_individual_id`` and ``sperm_parent_individual_id`` whenever the biological parents are known. This is the minimal, canonical representation of the biological tree.
+- ``biological_relationship`` — biological facts other than egg and sperm parentage: a gestational carrier (``isGestationalCarrierOf``) or a mitochondrial donor (``isMitochondrialDonorOf``).
+- ``social_legal_relationship`` — social or legal relationships: adoptive parents, foster parents, step-parents, step-siblings, partners, and so on.
+- ``twin_group`` — the zygosity of two individuals from the same multiple birth.
+- ``consanguinity`` and ``consanguinity_note``.
 
-#. **Use relationship-based fields in addition or as an alternative** when tree-based fields are insufficient (e.g., to record a gestational carrier, a social relationship, or an extended-family link).
+Each of the two term fields accepts only a subset of the :doc:`KIN Ontology <kin>`. KIN remains a complete vocabulary of family relations, but its parent, child, sibling, grandparent, cousin and donor terms are **not valid** in a ``Relationship``, because the tree already states those facts. :doc:`kin` lists the valid terms.
 
-#. **The two representations must be consistent.** If both ``egg_parent_individual_id`` on an ``Individual`` and a corresponding ``biological_relationship`` on a ``Relationship`` are present for the same pair, they must agree. **When in doubt, the tree-based field takes precedence.**
+.. note::
+
+   Earlier drafts allowed biological parentage to be stated both ways, with the parent fields and with KIN terms on a ``Relationship``, and asked implementers to keep the two consistent. That rule is gone, because there is no longer a second representation.
+
+Extended and unplaced relatives
+-------------------------------
+
+Family history is often collected as relationships to one person: "maternal cousin", "paternal great-grandmother", "half-brother on the father's side". A capture system translates each of these into tree form before it produces a Pedigree, creating the intermediate individuals that connect the relative to the rest of the family.
+
+For example, a proband reports a maternal first cousin. The translated pedigree contains:
+
+#. the proband's egg parent (the mother), if not already present;
+#. a grandparent, the parent whom the mother and her sibling have in common (two grandparents for a full sibling);
+#. the mother's sibling, with the same grandparent(s) as parents;
+#. the cousin, with the mother's sibling as egg parent or sperm parent.
+
+The intermediate individuals (here the grandparent and the mother's sibling) may be people about whom nothing else is known. They are still recorded as individuals, each with an ``id``, so that the tree connects.
+
+The same approach covers the other cases:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Reported relative
+     - Individuals to create
+   * - Great-grandparent
+     - The parent and the grandparent on the path between the proband and the great-grandparent
+   * - Half sibling
+     - The one parent the two have in common
+   * - Parental sibling (aunt, uncle)
+     - The grandparent(s) whom the parent and the parental sibling have in common
+   * - Nibling (niece, nephew)
+     - The proband's sibling who is the nibling's parent, and the parent(s) the proband and that sibling have in common
+
+When a reported relationship does not say enough to place the relative in the tree (for example, a cousin on an unknown side of the family), the capture system does not guess. It records the relative as an individual and states what is known in ``Pedigree.narrative``.
 
 
 Direction of Relationships
 ==========================
 
-A ``Relationship`` is directed: the ``individual`` field holds the subject and the ``relative`` field holds the object. For a given KIN term, this determines the direction of the assertion (e.g., ``individual: A, relative: B, biological_relationship: isBiologicalParentOf`` means A is a parent of B, not the reverse).
+A ``Relationship`` has a subject, ``individual``, and an object, ``relative``. **Every term on the record reads from** ``individual`` **to** ``relative``. For example, ``individual: A, relative: B, social_legal_relationship: isAdoptiveParentOf`` means that A is the adoptive parent of B, not the reverse.
 
-Symmetric relationships — twin relationships (``twin_group``) and partner relationships — have no meaningful direction.
+Three rules apply:
 
-For non-symmetric relationships, the following priority order is recommended:
+#. **Each relationship is stated once.** Two individuals have at most one ``Relationship`` between them, whichever of the two is written as ``individual``.
 
-1. **Proband-ascending (highest priority).** Relationships connecting the proband to their ancestors should be expressed in the ascending direction, with the proband as ``individual`` and the ancestor as ``relative`` (e.g., ``individual: proband, relative: mother, biological_relationship: isBiologicalChildOf``). This matches the most common clinical data collection flow, where a patient reports their own relatives.
+#. **Both terms of an inverse pair are valid.** ``individual: A, relative: B`` with ``isAdoptiveParentOf`` and ``individual: B, relative: A`` with ``isAdoptedChildOf`` state the same fact. Use whichever fits how the data was collected, and never both. A receiver treats the two as equal.
 
-2. **Downward / ancestor-first (default).** For all other relationships — or when no proband is defined — express them in the downward direction, with the ancestor as ``individual`` and the descendant as ``relative`` (e.g., ``individual: grandmother, relative: proband, biological_relationship: isBiologicalGrandparentOf``).
+#. **Symmetric terms have no direction.** ``isPartnerOf`` means the same whichever individual is the subject. ``twin_group`` and ``consanguinity`` also describe the pair, not a direction.
 
-3. **Consistent within the pedigree (minimum requirement).** If neither of the above can be applied uniformly, at minimum ensure all non-symmetric relationships within a single ``Pedigree`` are expressed in the same direction (either all ascending or all descending). Mixed directions within a pedigree should be avoided as they complicate traversal and validation.
+When one record carries several terms, they all read in the record's direction. For each term, use the member of its inverse pair that fits that direction. A few terms have no inverse (for example ``isGestationalCarrierOf``, which always reads from the carrier to the child); when one of these is on the record it fixes the direction, and the other terms follow it.
 
-Because of this inherent flexibility in the way that relationships can be described, there is no single canonical representation for a particular pedigree. However, pedigrees can be represented in a **reduced form**, in which implied relationships are excluded. A pedigree in reduced form:
+:doc:`kin` lists which of the valid terms are symmetric, which are inverse pairs and which have no inverse.
 
-1. Has explicit parent-child relationships between all parents and their offspring, directed according to the priority order above.
-2. Has sibling relationships only when not implied by shared parents; in the event of multiple siblings, all sibling relationships are defined relative to the same individual.
-3. Defines all twin relationships (via ``twin_group``) relative to the same individual.
-4. Has partnership relationships only when not implied by shared children.
-5. Has extended relative relationships only when not implied by the previously-defined relationships, directed according to the priority order above.
+Reduced form
+------------
+
+Because either term of an inverse pair may be used, and either individual of a pair may be the subject, one family can be written as more than one sequence of records. A pedigree is in **reduced form** when it states nothing that is implied elsewhere:
+
+#. All egg and sperm parentage is stated with the parent fields, and no ``Relationship`` restates it or anything derived from it.
+#. There is at most one ``Relationship`` for each pair of individuals.
+#. A term appears at most once on a record, and a record never carries both a term and a more specific term under it (for example, both ``isParentFigureOf`` and ``isAdoptiveParentOf`` for the same pair).
+#. For a multiple birth, ``twin_group`` is recorded for every pair in the set.
+
+Two pedigrees in reduced form are equal when they hold the same individuals and, for each pair of individuals, the same facts. Two records for a pair state the same facts when they are identical, or when one becomes identical to the other after ``individual`` and ``relative`` are swapped and each directional term is replaced by its inverse. :doc:`validation` gives the rules a validator applies.
 
 Biological vs. Social Relationships
 -------------------------------------
 
-The ``biological_relationship`` and ``social_legal_relationship`` fields can each hold multiple values, allowing the model to simultaneously represent distinct relationship types for the same pair of individuals. For example, a gestational carrier (``biological_relationship: isGestationalCarrierOf``) who later formally adopts the child (``social_legal_relationship: isAdoptiveParentOf``) can be expressed on a single ``Relationship`` record without conflating the two.
+The ``biological_relationship`` and ``social_legal_relationship`` fields can each hold multiple values, allowing the model to represent distinct relationship types for the same pair of individuals at the same time. For example, a gestational carrier (``biological_relationship: isGestationalCarrierOf``) who later formally adopts the child (``social_legal_relationship: isAdoptiveParentOf``) is expressed on a single ``Relationship`` record without conflating the two.
 
-See :doc:`kin` for guidance on which KIN terms belong in each field.
+See :doc:`kin` for the KIN terms that are valid in each field.
 
 Consanguinity
 -------------
