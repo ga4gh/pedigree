@@ -1,0 +1,60 @@
+id: FAM5
+narrative: A GA4GH Pedigree of a classic BRCA1 pedigree
+date: "2022-06-23"
+individuals:
+  - id: "1"
+    sex_assigned_at_birth: ASSIGNED_MALE
+    life_status: DECEASED
+  - id: "2"
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+    life_status: DECEASED
+  - id: "3"
+    sex_assigned_at_birth: ASSIGNED_MALE
+    life_status: DECEASED
+  - id: "4"
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+    life_status: DECEASED
+  - id: "5"
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+    egg_parent_individual_id: "2"
+    sperm_parent_individual_id: "1"
+  - id: "6"
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+    egg_parent_individual_id: "2"
+    sperm_parent_individual_id: "1"
+  - id: "7"
+    sex_assigned_at_birth: ASSIGNED_MALE
+    egg_parent_individual_id: "2"
+    sperm_parent_individual_id: "1"
+  - id: "8"
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+    egg_parent_individual_id: "4"
+    sperm_parent_individual_id: "3"
+  - id: "9"
+    sex_assigned_at_birth: ASSIGNED_MALE
+    egg_parent_individual_id: "4"
+    sperm_parent_individual_id: "3"
+  - id: "10"
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+  - id: "11"
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+    egg_parent_individual_id: "4"
+    sperm_parent_individual_id: "3"
+  - id: "12"
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+    egg_parent_individual_id: "4"
+    sperm_parent_individual_id: "3"
+  - id: "13"
+    sex_assigned_at_birth: ASSIGNED_MALE
+    egg_parent_individual_id: "8"
+    sperm_parent_individual_id: "7"
+  - id: "14"
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+    egg_parent_individual_id: "10"
+    sperm_parent_individual_id: "9"
+  - id: "15"
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+    egg_parent_individual_id: "8"
+    sperm_parent_individual_id: "7"
+index_patients:
+  - "14"

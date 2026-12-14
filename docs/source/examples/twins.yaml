@@ -1,0 +1,18 @@
+id: FAM2
+narrative: A GA4GH Pedigree of a couple with identical twins
+date: "2022-06-23"
+individuals:
+  - id: MOTHER
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+  - id: FATHER
+    sex_assigned_at_birth: ASSIGNED_MALE
+  - id: TWIN1
+    egg_parent_individual_id: MOTHER
+    sperm_parent_individual_id: FATHER
+  - id: TWIN2
+    egg_parent_individual_id: MOTHER
+    sperm_parent_individual_id: FATHER
+relationships:
+  - individual: TWIN1
+    relative: TWIN2
+    twin_group: MONOZYGOTIC

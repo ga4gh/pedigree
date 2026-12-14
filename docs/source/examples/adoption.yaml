@@ -1,0 +1,21 @@
+id: FAM3
+narrative: A GA4GH Pedigree of a child with an adoptive mother
+date: "2022-06-23"
+individuals:
+  - id: ADOPTIVE_MOTHER
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+  - id: BIOLOGICAL_MOTHER
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+  - id: FATHER
+    sex_assigned_at_birth: ASSIGNED_MALE
+  - id: CHILD
+    egg_parent_individual_id: BIOLOGICAL_MOTHER
+    sperm_parent_individual_id: FATHER
+relationships:
+  - individual: ADOPTIVE_MOTHER
+    relative: CHILD
+    social_legal_relationship:
+      - code: "KIN:022"
+        label: isAdoptiveParentOf
+        system: "http://purl.org/ga4gh/kin.owl"
+        version: "2026-12-14"

@@ -9,191 +9,65 @@ Examples
 Examples
 ===========
 
-The following examples demonstrate the way in which pedigrees of various complexity can be represented using the pedigree conceptual model.
+The following examples show how pedigrees of various complexity are represented with the pedigree model.
 
-Any pedigree more complex than would be represented with a PED file should use the conceptual model implemented within a compatible standard, such as FHIR or Phenopacket.
+Each example is a YAML file in ``docs/source/examples/``, written with the field names and enum values of the :doc:`proto3 schema <schema>`. A script, ``scripts/check_examples.py``, converts every example to JSON, parses it against the compiled schema and checks it against the :doc:`validation rules <validation>`; see :ref:`checking-examples`.
+
+Two conventions apply to all of them:
+
+- Biological parentage is stated only with ``egg_parent_individual_id`` and ``sperm_parent_individual_id``. No ``Relationship`` restates it.
+- A relationship term is a ``Coding`` that names the KIN version it came from.
 
 
 Basic Trio
 ------------
 
-A basic family trio consists of one male parent, one female parent, and a proband child. This would be represented as a Pedigree with three Individuals and two parent-child Relationships:
+A basic family trio consists of two parents and a proband child. It is a Pedigree with three Individuals and no Relationships: the child's two parent fields state everything.
 
-.. code-block:: yaml
-
-  id: FAM1
-  narrative: A GA4GH Pedigree of a trio with an affected child
-  date: 2022-06-23
-  individuals:
-    - id: MOTHER
-      sex_assigned_at_birth: assigned female
-    - id: FATHER
-      sex_assigned_at_birth: assigned male
-    - id: CHILD
-      egg_parent_individual_id: MOTHER
-      sperm_parent_individual_id: FATHER
-  relationships:
-    - individual: MOTHER
-      relative: CHILD
-      biological_relationship:
-        - id: KIN:027
-          label: isBiologicalMotherOf
-    - individual: FATHER
-      relative: CHILD
-      biological_relationship:
-        - id: KIN:028
-          label: isBiologicalFatherOf
-  index_patients:
-    - CHILD
+.. literalinclude:: examples/trio.yaml
+   :language: yaml
 
 
 Twins
 ----------
 
-The relationship between twins (TWIN1 and TWIN2) can be represented by adding another Individual, parent-child relationships and a twin Relationship to the Pedigree:
+Twins have the same parents in the tree, and a ``Relationship`` between the two holds the zygosity in ``twin_group``:
 
-.. code-block:: yaml
+.. literalinclude:: examples/twins.yaml
+   :language: yaml
 
-  id: FAM2
-  narrative: A GA4GH Pedigree of a couple with identical twins
-  date: 2022-06-23
-  individuals:
-    - id: MOTHER
-      sex_assigned_at_birth: assigned female
-    - id: FATHER
-      sex_assigned_at_birth: assigned male
-    - id: TWIN1
-      egg_parent_individual_id: MOTHER
-      sperm_parent_individual_id: FATHER
-    - id: TWIN2
-      egg_parent_individual_id: MOTHER
-      sperm_parent_individual_id: FATHER
-  relationships:
-    - individual: MOTHER
-      relative: TWIN1
-      biological_relationship:
-        - id: KIN:027
-          label: isBiologicalMotherOf
-    - individual: FATHER
-      relative: TWIN1
-      biological_relationship:
-        - id: KIN:028
-          label: isBiologicalFatherOf
-    - individual: TWIN1
-      relative: TWIN2
-      twin_group:
-        - monozygotic
-
-
-The parent-child relationships for TWIN2 are not strictly necessary.
-Because the ``isMonozygoticMultipleBirthSiblingOf`` relationship is symmetric, it would be equally valid to have said that TWIN2 is the ``individual`` and TWIN1 the ``relative``.
+``twin_group`` describes the pair and has no direction: it would be equally valid to write TWIN2 as the ``individual`` and TWIN1 as the ``relative``, but only one of the two records may be present. Triplets are recorded pair by pair (three records), each pair with its own zygosity.
 
 
 Adoption
 ----------
 
+The child's biological parents are in the tree. The adoptive parent is linked with a social/legal relationship:
 
-.. code-block:: yaml
+.. literalinclude:: examples/adoption.yaml
+   :language: yaml
 
-
-  id: FAM3
-  narrative: A GA4GH Pedigree of a child with an adoptive mother
-  date: 2022-06-23
-  individuals:
-    - id: ADOPTIVE_MOTHER
-      sex_assigned_at_birth: assigned female
-    - id: BIOLOGICAL_MOTHER
-      sex_assigned_at_birth: assigned female
-    - id: FATHER
-      sex_assigned_at_birth: assigned male
-    - id: CHILD
-      egg_parent_individual_id: BIOLOGICAL_MOTHER
-      sperm_parent_individual_id: FATHER
-  relationships:
-    - individual: ADOPTIVE_MOTHER
-      relative: CHILD
-      social_legal_relationship:
-        - id: KIN:022
-          label: isAdoptiveParentOf
-    - individual: BIOLOGICAL_MOTHER
-      relative: CHILD
-      biological_relationship:
-        - id: KIN:027
-          label: isBiologicalMotherOf
-    - individual: FATHER
-      relative: CHILD
-      biological_relationship:
-        - id: KIN:028
-          label: isBiologicalFatherOf
+The same fact could be written from the child's side, as ``individual: CHILD, relative: ADOPTIVE_MOTHER`` with ``KIN:219`` ``isAdoptedChildOf``. A pedigree holds one of the two, never both.
 
 
-IVF
------
+Gestational carrier
+-------------------
 
-.. code-block:: yaml
+The child's egg and sperm parents are in the tree. The person who carried the pregnancy is linked with a biological relationship, ``isGestationalCarrierOf``, which always reads from the carrier to the child:
 
-  id: FAM4
-  narrative: A GA4GH Pedigree of a child with an egg donor, gestational carrier, and biological father
-  date: 2022-06-23
-  individuals:
-    - id: EGG_DONOR
-      sex_assigned_at_birth: assigned female
-    - id: SURROGATE
-      sex_assigned_at_birth: assigned female
-    - id: FATHER
-      sex_assigned_at_birth: assigned male
-    - id: CHILD
-      egg_parent_individual_id: EGG_DONOR
-      sperm_parent_individual_id: FATHER
-  relationships:
-    - individual: EGG_DONOR
-      relative: CHILD
-      biological_relationship:
-        - id: KIN:038
-          label: isOvumDonorOf
-    - individual: SURROGATE
-      relative: CHILD
-      biological_relationship:
-        - id: KIN:005
-          label: isGestationalCarrierOf
-    - individual: FATHER
-      relative: CHILD
-      biological_relationship:
-        - id: KIN:028
-          label: isBiologicalFatherOf
+.. literalinclude:: examples/gestational-carrier.yaml
+   :language: yaml
+
+This example also shows partial dates: the pedigree date is known to the month and the child's birth date to the year.
 
 
 Consanguinity
 --------------
 
-A pedigree where the parents are first cousins can flag the consanguineous relationship:
+The parents of the child are first cousins. The tree shows how: one parent of each is a child of the same grandparents. The intermediate individuals carry no information beyond their ``id``, sex and parents. The consanguinity is also flagged on the ``Relationship`` between the two parents, so a reader does not have to work it out from the tree:
 
-.. code-block:: yaml
-
-  id: FAM6
-  narrative: A GA4GH Pedigree with consanguineous parents
-  date: 2022-06-23
-  individuals:
-    - id: PARENT_A
-    - id: PARENT_B
-    - id: CHILD
-      egg_parent_individual_id: PARENT_A
-      sperm_parent_individual_id: PARENT_B
-  relationships:
-    - individual: PARENT_A
-      relative: CHILD
-      biological_relationship:
-        - id: KIN:027
-          label: isBiologicalMotherOf
-    - individual: PARENT_B
-      relative: CHILD
-      biological_relationship:
-        - id: KIN:028
-          label: isBiologicalFatherOf
-    - individual: PARENT_A
-      relative: PARENT_B
-      consanguinity: true
-      consanguinity_note: First cousins
+.. literalinclude:: examples/consanguinity.yaml
+   :language: yaml
 
 
 Complete cancer family
@@ -204,161 +78,20 @@ Complete cancer family
 
    Example BRCA1 pedigree. Source: https://visualsonline.cancer.gov/details.cfm?imageid=10436
 
+A three-generation family needs no ``Relationship`` records at all. Every sibling, grandparent, aunt, uncle and cousin relationship in the figure follows from the parent fields. Who is affected is clinical data and is carried in linked records, not in the pedigree.
 
-.. code-block:: yaml
+.. literalinclude:: examples/brca1.yaml
+   :language: yaml
 
-  id: FAM5
-  narrative: A GA4GH Pedigree of a classic BRCA1 pedigree
-  date: 2022-06-23
-  individuals:
-    - id: "1"
-      sex_assigned_at_birth: assigned male
-      deceased: true
-    - id: "2"
-      sex_assigned_at_birth: assigned female
-      deceased: true
-    - id: "3"
-      sex_assigned_at_birth: assigned male
-      deceased: true
-    - id: "4"
-      sex_assigned_at_birth: assigned female
-      deceased: true
-    - id: "5"
-      sex_assigned_at_birth: assigned female
-      egg_parent_individual_id: "2"
-      sperm_parent_individual_id: "1"
-    - id: "6"
-      sex_assigned_at_birth: assigned female
-      egg_parent_individual_id: "2"
-      sperm_parent_individual_id: "1"
-    - id: "7"
-      sex_assigned_at_birth: assigned male
-      egg_parent_individual_id: "2"
-      sperm_parent_individual_id: "1"
-    - id: "8"
-      sex_assigned_at_birth: assigned female
-      egg_parent_individual_id: "4"
-      sperm_parent_individual_id: "3"
-    - id: "9"
-      sex_assigned_at_birth: assigned male
-      egg_parent_individual_id: "4"
-      sperm_parent_individual_id: "3"
-    - id: "10"
-      sex_assigned_at_birth: assigned female
-    - id: "11"
-      sex_assigned_at_birth: assigned female
-      egg_parent_individual_id: "4"
-      sperm_parent_individual_id: "3"
-    - id: "12"
-      sex_assigned_at_birth: assigned female
-      egg_parent_individual_id: "4"
-      sperm_parent_individual_id: "3"
-    - id: "13"
-      sex_assigned_at_birth: assigned male
-    - id: "14"
-      sex_assigned_at_birth: assigned female
-    - id: "15"
-      sex_assigned_at_birth: assigned female
-  relationships:
-    - individual: "1"
-      relative: "5"
-      biological_relationship:
-        - id: KIN:028
-          label: isBiologicalFatherOf
-    - individual: "2"
-      relative: "5"
-      biological_relationship:
-        - id: KIN:027
-          label: isBiologicalMotherOf
-    - individual: "1"
-      relative: "6"
-      biological_relationship:
-        - id: KIN:028
-          label: isBiologicalFatherOf
-    - individual: "2"
-      relative: "6"
-      biological_relationship:
-        - id: KIN:027
-          label: isBiologicalMotherOf
-    - individual: "1"
-      relative: "7"
-      biological_relationship:
-        - id: KIN:028
-          label: isBiologicalFatherOf
-    - individual: "2"
-      relative: "7"
-      biological_relationship:
-        - id: KIN:027
-          label: isBiologicalMotherOf
-    - individual: "3"
-      relative: "8"
-      biological_relationship:
-        - id: KIN:028
-          label: isBiologicalFatherOf
-    - individual: "4"
-      relative: "8"
-      biological_relationship:
-        - id: KIN:027
-          label: isBiologicalMotherOf
-    - individual: "3"
-      relative: "9"
-      biological_relationship:
-        - id: KIN:028
-          label: isBiologicalFatherOf
-    - individual: "4"
-      relative: "9"
-      biological_relationship:
-        - id: KIN:027
-          label: isBiologicalMotherOf
-    - individual: "3"
-      relative: "11"
-      biological_relationship:
-        - id: KIN:028
-          label: isBiologicalFatherOf
-    - individual: "4"
-      relative: "11"
-      biological_relationship:
-        - id: KIN:027
-          label: isBiologicalMotherOf
-    - individual: "3"
-      relative: "12"
-      biological_relationship:
-        - id: KIN:028
-          label: isBiologicalFatherOf
-    - individual: "4"
-      relative: "12"
-      biological_relationship:
-        - id: KIN:027
-          label: isBiologicalMotherOf
-    - individual: "7"
-      relative: "13"
-      biological_relationship:
-        - id: KIN:028
-          label: isBiologicalFatherOf
-    - individual: "8"
-      relative: "13"
-      biological_relationship:
-        - id: KIN:027
-          label: isBiologicalMotherOf
-    - individual: "9"
-      relative: "14"
-      biological_relationship:
-        - id: KIN:028
-          label: isBiologicalFatherOf
-    - individual: "10"
-      relative: "14"
-      biological_relationship:
-        - id: KIN:027
-          label: isBiologicalMotherOf
-    - individual: "7"
-      relative: "15"
-      biological_relationship:
-        - id: KIN:028
-          label: isBiologicalFatherOf
-    - individual: "8"
-      relative: "15"
-      biological_relationship:
-        - id: KIN:027
-          label: isBiologicalMotherOf
-  index_patients:
-    - "14"
+
+.. _checking-examples:
+
+Checking the examples
+=====================
+
+``scripts/check_examples.py`` compiles the four ``.proto`` files, then for each YAML file in ``docs/source/examples/`` converts it to JSON and parses it as a ``Pedigree`` with strict proto3 JSON rules, so an unknown field name or enum value fails. It then checks the structural :doc:`validation rules <validation>`. Given a copy of the KIN ontology, it also checks that every relationship term exists, is not deprecated, carries the right label and is in the subset declared for its field::
+
+    pip install -r scripts/requirements.txt
+    python scripts/check_examples.py --kin-owl /path/to/kin.owl
+
+Add ``--write-json DIR`` to write each example as canonical proto3 JSON, which uses lowerCamelCase field names (``eggParentIndividualId``, ``socialLegalRelationship``).

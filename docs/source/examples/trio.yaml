@@ -1,0 +1,13 @@
+id: FAM1
+narrative: A GA4GH Pedigree of a trio with an affected child
+date: "2022-06-23"
+individuals:
+  - id: MOTHER
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+  - id: FATHER
+    sex_assigned_at_birth: ASSIGNED_MALE
+  - id: CHILD
+    egg_parent_individual_id: MOTHER
+    sperm_parent_individual_id: FATHER
+index_patients:
+  - CHILD

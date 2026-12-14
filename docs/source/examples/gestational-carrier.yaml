@@ -1,0 +1,22 @@
+id: FAM4
+narrative: A GA4GH Pedigree of a child carried by a gestational carrier for the two genetic parents
+date: "2022-06"
+individuals:
+  - id: MOTHER
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+  - id: FATHER
+    sex_assigned_at_birth: ASSIGNED_MALE
+  - id: CARRIER
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+  - id: CHILD
+    date_of_birth: "2021"
+    egg_parent_individual_id: MOTHER
+    sperm_parent_individual_id: FATHER
+relationships:
+  - individual: CARRIER
+    relative: CHILD
+    biological_relationship:
+      - code: "KIN:005"
+        label: isGestationalCarrierOf
+        system: "http://purl.org/ga4gh/kin.owl"
+        version: "2026-12-14"
