@@ -15,6 +15,7 @@ FHIR implementations:
 ----------------------
 | `CSIRO Redcap Pedigree Plugin <https://github.com/aehrc/redcap_pedigree_editor>`_ (Open Source) 
 | `Open Pedigree <https://github.com/phenotips/open-pedigree>`_ (Open Source)  
+| `PedEdit <https://pededit.com>`_ (Open Source)
 |  
 The REDCap Pedigree editor External Module is a third party add on to REDCap, a web-based application for building and managing online surveys. The external module allows a field on a survey to be marked as a 'pedigree diagram'. Clicking the field will open a new web browser to the open pedigree web-based pedigree editor, where the pedigree diagram can be entered. The resulting diagram will then be placed into the survey in REDCap as a JSON string using the GA4GH FHIR IG format.
 
@@ -42,6 +43,14 @@ The figure below shows one example of pedigree (KF Family ID: FM_C0YWP4XR) that 
 | .. figure:: images/KFDRC_implementation_img_1.png | .. figure:: images/KFDRC_implementation_img_2.png |
 +---------------------------------------------------+---------------------------------------------------+   
 *Figure:* KFDRC Pedigree FHIR IG Implementation Example showing the family's pedigree chart and the associated relationship resource.
+
+**PedEdit**
+
+`PedEdit <https://pededit.com>`_ (Open Source, https://github.com/SACGF/pededit) is a web editor for pedigrees drawn to the NSGC nomenclature, used in the browser with no account needed. It imports and exports the GA4GH Pedigree Standard in the form of the GA4GH Pedigree FHIR Implementation Guide (a FHIR document Bundle with relationships coded in the KIN ontology), tested in both directions against Open Pedigree. It also imports and exports a Phenopackets v2 Family.
+
+.. figure:: images/pededit_implementation_1.png
+
+*Figure:* PedEdit's export menu, with the GA4GH Pedigree option.
 
 Phenopacket implementations:
 -----------------------------
