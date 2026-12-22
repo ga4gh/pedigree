@@ -22,6 +22,20 @@ The ontology is open-source and managed at: https://github.com/ga4gh/pedigree_fa
    We are working with colleagues to explore migrating KIN to the `Relations Ontology (RO) <https://github.com/oborel/obo-relations>`_.
 
 
+When sources disagree about a parent
+------------------------------------
+
+A person has one egg parent and one sperm parent, and KIN says so in its axioms. OWL does not assume that two identifiers mean two people. If two sources name different people as the egg parent of the same child, a reasoner concludes that both identifiers are the same person, and joins everything known about them. It does not report a conflict.
+
+A single Pedigree cannot hold this conflict, because each parent field takes one value. It appears when records from several sources are combined. Before running a reasoner on combined data:
+
+#. Decide which individuals are the same person first, using ``external_identifiers`` or record linkage. ``Individual.id`` is only unique inside one Pedigree (see :ref:`identifier-scope`).
+#. State that the remaining individuals are different people (``owl:AllDifferent``). A second egg parent is then reported as an inconsistency.
+#. Resolve the conflicting claims, or keep each source in its own graph.
+
+The KIN test suite shows both behaviours: the silent merge without step 2, and the inconsistency with it.
+
+
 Citing a KIN term in a Pedigree
 ===============================
 
