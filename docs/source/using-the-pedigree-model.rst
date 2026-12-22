@@ -170,6 +170,8 @@ A placeholder who cannot be placed in the tree is joined to the family with a ``
 
 A child who was adopted out needs nothing more than the placeholder: the parent fields state the biological link, and no adoptive parents are recorded unless they are known. See the example in :doc:`examples`.
 
+**Participants and placeholders.** Whether someone takes part in a study is study data, so the model has no flag for it. A participant has an ``external_identifiers`` entry that points to their study record. A placeholder has none.
+
 
 Direction of Relationships
 ==========================
