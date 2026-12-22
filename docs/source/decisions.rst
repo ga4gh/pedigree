@@ -70,6 +70,24 @@ Twins and higher multiples
 
 *Why:* a list let one pair be both monozygotic and dizygotic.
 
+Pregnancy grouping and birth order
+----------------------------------
+
+*Question:* should a Pedigree group the children of one pregnancy, and record birth order?
+
+*Decision:* not in v1. Neither has a field. The members of one multiple birth are found through their pairwise ``twin_group`` values: two individuals born at the same birth have a ``Relationship`` with a ``twin_group`` value, or with an absent reason when the zygosity is not known. Birth order can be read from ``date_of_birth`` where full dates are given; it is not recorded for siblings born on the same day.
+
+*Why:* the pairwise values already identify the set, and a second representation of the same fact would have to be kept consistent with them.
+
+Families over time
+------------------
+
+*Question:* should a ``Relationship`` say when it started and ended, for example for a partnership or a foster placement?
+
+*Decision:* not in v1. A ``Relationship`` has no start or end date. A Pedigree describes the family as of its ``date``; a past partnership is stated with ``isSeparatedPartnerOf`` [KIN:050]. Dates on relationships are a candidate for a later version.
+
+*Why:* dated relationships turn one family structure into a history of structures, which affects every rule about pairs and direction. It was asked for in review and needs a design of its own.
+
 Several index patients
 ----------------------
 
