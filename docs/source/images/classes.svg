@@ -129,7 +129,7 @@
 <text x="608" y="638" text-anchor="end" font-size="12" fill="#7b8794">1..1</text>
 <text x="232" y="664" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">external_system_endpoint</text>
 <text x="568" y="664" text-anchor="end" font-size="12" fill="#52606d">string</text>
-<text x="608" y="664" text-anchor="end" font-size="12" fill="#7b8794">1..1</text>
+<text x="608" y="664" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
 <rect x="760" y="560" width="380" height="138" fill="#ffffff" stroke="#2b5c8a" stroke-width="1.5"/>
 <rect x="760" y="560" width="380" height="34" fill="#2b5c8a"/>
 <text x="950.0" y="583" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Coding</text>

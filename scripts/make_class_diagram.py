@@ -61,7 +61,7 @@ CLASSES = {
     "ExternalIdentifier": (220, 560, 400, [
         ("external_id", "string", "1..1"),
         ("external_id_system", "string", "1..1"),
-        ("external_system_endpoint", "string", "1..1"),
+        ("external_system_endpoint", "string", "0..1"),
     ]),
     "Coding": (760, 560, 380, [
         ("code", "string", "1..1"),

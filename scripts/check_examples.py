@@ -97,7 +97,7 @@ def check_rules(pedigree, kin):
         if person.population_descriptors and person.population_descriptors_absent_reason:
             problems.append(f"Individual {person.id!r}: population_descriptors has entries and an absent reason")
         for identifier in person.external_identifiers:
-            if not (identifier.external_id and identifier.external_id_system and identifier.external_system_endpoint):
+            if not (identifier.external_id and identifier.external_id_system):
                 problems.append(f"Individual {person.id!r}: an external identifier is missing a required field")
     for index_patient in pedigree.index_patients:
         if index_patient not in known:

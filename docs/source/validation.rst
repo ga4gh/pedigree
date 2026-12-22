@@ -44,7 +44,7 @@ proto3 has no way to mark a field as required. These fields must be present and 
    * - ``Relationship``
      - ``individual``, ``relative``
    * - ``ExternalIdentifier``
-     - ``external_id``, ``external_id_system``, ``external_system_endpoint``
+     - ``external_id``, ``external_id_system``
    * - ``Coding``
      - ``code``, ``system``, ``version``
    * - ``OntologyClass``
@@ -78,7 +78,7 @@ Formats
 #. ``Age.iso8601duration`` is an ISO 8601 duration (for example ``P30Y2M``).
 #. ``GestationalAge.days`` is from 0 to 6; ``GestationalAge.weeks`` is not negative.
 #. ``OntologyClass.id`` and ``Coding.code`` are CURIEs (``PREFIX:local``).
-#. ``Coding.system`` and ``ExternalIdentifier.external_id_system`` are URIs; ``ExternalIdentifier.external_system_endpoint`` is a URL.
+#. ``Coding.system`` and ``ExternalIdentifier.external_id_system`` are URIs; ``ExternalIdentifier.external_system_endpoint``, when present, is a URL.
 #. ``Individual.age`` does not use the ``timestamp`` or ``interval`` member of ``TimeElement``.
 
 Absent reasons

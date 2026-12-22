@@ -42,6 +42,7 @@ Current version: **v1 (draft)**
 
 **ExternalIdentifier** (new)
 - Links an Individual to identifiers in external systems (EHR, Phenopackets, etc.)
+- `external_system_endpoint` is optional: some systems, such as a controlled-access biobank, have no address to give
 
 **Relationship**
 - `relation` (single KIN term) replaced by:

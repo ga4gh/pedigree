@@ -131,8 +131,8 @@ The **ExternalIdentifier** concept links an ``Individual`` to their identifier i
      - The system or namespace that assigns the external identifier (e.g., ``https://hl7.org/fhir/R4/``, ``https://github.com/ga4gh/phenopacket-schema``)
    * - external_system_endpoint
      - string (URL)
-     - 1..1
-     - The base endpoint URL of the external system where the record can be retrieved (e.g., ``https://fhir.epic.com/interconnect-fhir-oauth/api/FHIR/R4/``)
+     - 0..1
+     - The base endpoint URL of the external system where the record can be retrieved (e.g., ``https://fhir.epic.com/interconnect-fhir-oauth/api/FHIR/R4/``). Leave it out when the system has no address to give, for example a controlled-access biobank
 
 
 Relationship
