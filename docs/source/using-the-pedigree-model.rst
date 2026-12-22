@@ -217,6 +217,16 @@ Consanguinity between any two individuals can be flagged directly on a ``Relatio
 
 
 
+Privacy
+=======
+
+A pedigree can identify a family even when no single field identifies a person. What may be shared is set by the data-sharing agreement or profile under which a Pedigree is exchanged, not by this model.
+
+- A data-sharing profile may prohibit ``name``, ``date_of_birth`` and ``population_descriptors``. The sender leaves them out.
+- Where the receiver should see that a value exists and was withheld, the sender gives the ``masked`` absent reason in place of the value (see "Why a value is missing" in :doc:`pedigree-model`; proposed, under review). Where the gap itself should not be visible, the field is left out with no reason.
+- The sender is responsible for leaving out or redacting what it may not disclose. A receiver is never expected to redact what it was sent.
+
+
 Pedigree Regulatory & Ethics Disclaimer
 =======================================
 
