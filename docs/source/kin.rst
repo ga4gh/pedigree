@@ -32,13 +32,13 @@ A relationship term in a Pedigree is a ``Coding`` with four fields:
    code: "KIN:022"
    label: isAdoptiveParentOf
    system: "http://purl.org/ga4gh/kin.owl"
-   version: "2026-12-14"
+   version: "2026-12-22"
 
 - ``code`` is the KIN identifier written as a CURIE: ``KIN_022`` in the ontology is ``KIN:022`` in a Pedigree.
 - ``system`` is the ontology IRI, ``http://purl.org/ga4gh/kin.owl``.
 - ``version`` is the KIN version the term was taken from. KIN has one version string, a release date in ``YYYY-MM-DD`` form, which is the ``owl:versionInfo`` of the ontology and the date in its version IRI.
 
-Some identifiers changed meaning between the pre-v1 ontology and KIN v1 (for example, ``KIN:017`` was a biological grandparent term and is now a social/legal one). The version is what tells a receiver how to read a term. The `KIN v1 migration table <https://github.com/ga4gh/pedigree_family_history_terminology/blob/main/docs/migration-to-v1.md>`_ lists every such change.
+No identifier released before KIN v1 changes meaning in v1: a term that was biological is still biological. Labels, positions and axioms did change, some terms are deprecated, and drafts of v1 used a few identifiers differently from the released ontology. The version tells a receiver which of these a term was written against. The `KIN v1 migration table <https://github.com/ga4gh/pedigree_family_history_terminology/blob/main/docs/migration-to-v1.md>`_ lists every change.
 
 
 KIN terms that are valid in a Pedigree
@@ -123,7 +123,7 @@ The valid terms for each field are declared in the ontology itself: a term belon
    * - ``KIN:050``
      - ``isSeparatedPartnerOf``
      - Symmetric
-   * - ``KIN:013``
+   * - ``KIN:226``
      - ``isSocialLegalParentalSiblingOf``
      - Inverse: ``KIN:216`` ``isSocialLegalNiblingOf``
    * - ``KIN:213``
@@ -134,34 +134,34 @@ The valid terms for each field are declared in the ontology itself: a term belon
      - Directional, no inverse. State the reverse with ``KIN:216``
    * - ``KIN:216``
      - ``isSocialLegalNiblingOf``
-     - Inverse: ``KIN:013`` ``isSocialLegalParentalSiblingOf``
-   * - ``KIN:014``
+     - Inverse: ``KIN:226`` ``isSocialLegalParentalSiblingOf``
+   * - ``KIN:227``
      - ``isSocialLegalCousinOf``
      - Symmetric
-   * - ``KIN:015``
+   * - ``KIN:228``
      - ``isSocialLegalMaternalCousinOf``
      - Directional, no inverse, not symmetric: A's maternal cousin can be B's paternal cousin
-   * - ``KIN:016``
+   * - ``KIN:229``
      - ``isSocialLegalPaternalCousinOf``
      - Directional, no inverse, not symmetric
-   * - ``KIN:017``
+   * - ``KIN:230``
      - ``isSocialLegalGrandparentOf``
      - Inverse: ``KIN:217`` ``isSocialLegalGrandchildOf``
-   * - ``KIN:052``
+   * - ``KIN:232``
      - ``isSocialLegalMaternalGrandparentOf``
      - Directional, no inverse. State the reverse with ``KIN:217``
-   * - ``KIN:053``
+   * - ``KIN:233``
      - ``isSocialLegalPaternalGrandparentOf``
      - Directional, no inverse. State the reverse with ``KIN:217``
    * - ``KIN:217``
      - ``isSocialLegalGrandchildOf``
-     - Inverse: ``KIN:017`` ``isSocialLegalGrandparentOf``
-   * - ``KIN:018``
+     - Inverse: ``KIN:230`` ``isSocialLegalGrandparentOf``
+   * - ``KIN:231``
      - ``isSocialLegalGreatGrandparentOf``
      - Inverse: ``KIN:218`` ``isSocialLegalGreatGrandchildOf``
    * - ``KIN:218``
      - ``isSocialLegalGreatGrandchildOf``
-     - Inverse: ``KIN:018`` ``isSocialLegalGreatGrandparentOf``
+     - Inverse: ``KIN:231`` ``isSocialLegalGreatGrandparentOf``
 
 A ``Relationship`` may have values in both fields at once — for example, a gestational carrier (``biological_relationship: isGestationalCarrierOf``) who later formally adopts the child (``social_legal_relationship: isAdoptiveParentOf``).
 
@@ -218,7 +218,7 @@ An adoptive parent, A, and the adopted child, B, recorded from the parent's side
          - code: "KIN:022"
            label: isAdoptiveParentOf
            system: "http://purl.org/ga4gh/kin.owl"
-           version: "2026-12-14"
+           version: "2026-12-22"
 
 The same fact recorded from the child's side. A pedigree holds one of these two records, never both:
 
@@ -231,7 +231,7 @@ The same fact recorded from the child's side. A pedigree holds one of these two 
          - code: "KIN:219"
            label: isAdoptedChildOf
            system: "http://purl.org/ga4gh/kin.owl"
-           version: "2026-12-14"
+           version: "2026-12-22"
 
 A gestational carrier who later adopts the child: a biological term and a social/legal term on the same record, both reading from A to B:
 
@@ -244,12 +244,12 @@ A gestational carrier who later adopts the child: a biological term and a social
          - code: "KIN:005"
            label: isGestationalCarrierOf
            system: "http://purl.org/ga4gh/kin.owl"
-           version: "2026-12-14"
+           version: "2026-12-22"
        social_legal_relationship:
          - code: "KIN:022"
            label: isAdoptiveParentOf
            system: "http://purl.org/ga4gh/kin.owl"
-           version: "2026-12-14"
+           version: "2026-12-22"
 
 A partner relationship (symmetric — direction does not matter):
 
@@ -262,7 +262,7 @@ A partner relationship (symmetric — direction does not matter):
          - code: "KIN:026"
            label: isPartnerOf
            system: "http://purl.org/ga4gh/kin.owl"
-           version: "2026-12-14"
+           version: "2026-12-22"
 
 Siblings need no ``Relationship`` at all. B and C are full siblings because they have the same egg parent and the same sperm parent:
 

@@ -214,7 +214,7 @@ A relationship term is a **Coding**: a code together with the code system and th
    * - version
      - string
      - 1..1
-     - The version of the code system the term was taken from. For KIN this is the ``owl:versionInfo`` of the ontology, a release date such as ``2026-12-14``.
+     - The version of the code system the term was taken from. For KIN this is the ``owl:versionInfo`` of the ontology, a release date such as ``2026-12-22``.
 
 
 Pedigree

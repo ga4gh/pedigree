@@ -122,12 +122,14 @@ Mapping relationship direction to FHIR
 KIN ontology
 ============
 
-Identifiers that changed meaning
---------------------------------
+Identifiers
+-----------
 
-*Question:* some KIN identifiers kept their number and changed branch in v1 (for example, ``KIN:017`` was a biological grandparent term and is now social/legal). Should the old meanings be restored and new identifiers minted?
+*Question:* drafts of v1 kept eight KIN identifiers and moved them from the biological to the social/legal branch (for example, ``KIN:017`` was a biological grandparent term and became a social/legal one). Reviewers pointed out that existing data would change meaning with no visible change. Should the old meanings be restored?
 
-*Decision:* the v1 meanings stand. A migration table lists every change, and each term in a Pedigree carries the KIN version it was taken from, which tells a receiver how to read it. From v1 on, an identifier is never reused, renumbered or moved.
+*Decision:* yes. No released identifier changes meaning in v1. ``KIN:013`` to ``KIN:018``, ``KIN:052`` and ``KIN:053`` are biological terms, as they were before v1, and the social/legal terms have new identifiers (``KIN:226`` to ``KIN:233``). ``KIN:003`` was restored the same way. The identifiers that drafts introduced for the biological meaning are withdrawn and will not be used again. An identifier is never reused, renumbered or moved.
+
+*Why:* restoring the identifiers keeps existing data valid with no conversion. Deprecating them and minting new ones for both meanings would have been as safe, but would have forced every existing record to be converted. The KIN migration table lists the withdrawn draft identifiers for anyone who wrote data against a draft, and each term in a Pedigree carries the KIN version it was taken from.
 
 Direction and symmetry
 ----------------------

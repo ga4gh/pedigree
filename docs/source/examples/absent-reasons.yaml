@@ -37,5 +37,5 @@ relationships:
       - code: "KIN:026"
         label: isPartnerOf
         system: "http://purl.org/ga4gh/kin.owl"
-        version: "2026-12-14"
+        version: "2026-12-22"
     consanguinity_absent_reason: DATA_ABSENT_REASON_ASKED_DECLINED
