@@ -107,6 +107,10 @@ Scope of identifiers
 
 To say that an individual is the same person as a record elsewhere, use ``external_identifiers``. A system that merges two pedigrees matches individuals on their external identifiers (or by its own record-linkage process), and then assigns identifiers that are unique in the merged pedigree and rewrites every reference to them.
 
+The same person may appear in several pedigrees, with a different ``Individual.id`` in each: a person belongs to the family they were born into and may also appear in a partner's family, or in pedigrees held by different organizations. A shared external identifier is what links those records.
+
+To split a pedigree, copy the individuals who are needed in both parts into each part, and keep their external identifiers so that the parts can be linked again.
+
 
 ExternalIdentifier
 ------------------
