@@ -1,0 +1,104 @@
+// Relationship message for the GA4GH Pedigree Standard v1.
+//
+// The v0.1 single `relation` field (one KIN term) has been replaced by separate
+// `biological_relationship` and `social_legal_relationship` repeated fields,
+// allowing independent multi-valued representation of biological and
+// social/legal relationship types between two individuals.
+
+syntax = "proto3";
+
+package org.ga4gh.pedigree.v1;
+
+option java_package = "org.ga4gh.pedigree.v1";
+option java_multiple_files = true;
+option go_package = "github.com/ga4gh/pedigree/v1";
+
+import "ga4gh/pedigree/v1/base.proto";
+
+// Zygosity of two individuals from the same multiple birth.
+enum TwinType {
+  TWIN_TYPE_UNSPECIFIED = 0;
+  MONOZYGOTIC = 1;
+  DIZYGOTIC = 2;
+}
+
+// A Relationship represents the relationship(s) that one Individual has to
+// another Individual within a Pedigree.
+//
+// Egg and sperm parentage are not stated here. They are stated only with
+// egg_parent_individual_id and sperm_parent_individual_id on Individual, and
+// siblings, grandparents, cousins and other relatives by descent are derived
+// from those two fields. A Relationship holds what the parent fields cannot:
+// other biological facts (gestational carrier, mitochondrial donor), social
+// and legal relationships, twin type and consanguinity.
+//
+// Relationship terms come from the KIN Ontology (http://purl.org/ga4gh/kin.owl).
+// Each field accepts only the subset of KIN that the ontology declares for it
+// with an oboInOwl:inSubset annotation.
+//
+// Two individuals have at most one Relationship between them, whichever of
+// the two is written as `individual`. Every term on a Relationship reads from
+// `individual` to `relative`. Symmetric terms (for example isPartnerOf) and
+// twin_group have no direction.
+message Relationship {
+  // Required. Id of the subject Individual in this pedigree (Biolink
+  // "subject").
+  string individual = 1;
+
+  // Required. Id of the relative Individual in this pedigree (Biolink
+  // "object").
+  string relative = 2;
+
+  // Zero or more biological relationships. Only terms in the KIN subset
+  // pedigree_biological_relationship are valid:
+  // isGestationalCarrierOf [KIN:005] and isMitochondrialDonorOf [KIN:029].
+  // Parent, sibling, grandparent, cousin and donor terms are not valid here.
+  repeated Coding biological_relationship = 3;
+
+  // Zero or more social or legal relationships. Only terms in the KIN subset
+  // pedigree_social_legal_relationship are valid: isSocialLegalRelativeOf
+  // [KIN:019] and the active terms under it, for example isAdoptiveParentOf
+  // [KIN:022], isFosterParentOf [KIN:021], isStepParentOf [KIN:023] and
+  // isPartnerOf [KIN:026].
+  repeated Coding social_legal_relationship = 4;
+
+  // Each "presence" oneof below holds either a value or the reason the value
+  // is missing (proposed, under review). At most one of the two can be set.
+
+  oneof twin_group_presence {
+    // Zygosity of the two individuals, when they are from the same multiple
+    // birth: MONOZYGOTIC or DIZYGOTIC. One value per pair. Triplets and
+    // higher multiples are recorded pair by pair, so a set can mix
+    // zygosities.
+    //
+    // Field 5 held a repeated TwinType in earlier drafts, which let one pair
+    // be both monozygotic and dizygotic. It is reserved.
+    TwinType twin_group = 8;
+    // The two individuals are from the same multiple birth and their
+    // zygosity is missing for this reason (e.g. testing is pending).
+    DataAbsentReason twin_group_absent_reason = 9;
+  }
+  reserved 5;
+
+  oneof consanguinity_presence {
+    // Whether a consanguineous relationship exists between the two
+    // individuals.
+    bool consanguinity = 6;
+    DataAbsentReason consanguinity_absent_reason = 10;
+  }
+
+  // Free-text note providing additional detail about the consanguineous
+  // relationship (e.g., "first cousins").
+  string consanguinity_note = 7;
+
+  // How the biological_relationship terms are known (proposed, under review).
+  // One value for all the terms in the list. Set only when the list has at
+  // least one term. Not set means not stated.
+  RelationshipEvidence biological_relationship_evidence = 11;
+
+  // How the social_legal_relationship terms are known (proposed, under
+  // review). One value for all the terms in the list. Set only when the list
+  // has at least one term. RELATIONSHIP_EVIDENCE_GENETICALLY_CONFIRMED is not
+  // valid here: a genetic test cannot confirm a social or legal relationship.
+  RelationshipEvidence social_legal_relationship_evidence = 12;
+}

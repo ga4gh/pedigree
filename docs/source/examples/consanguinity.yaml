@@ -1,0 +1,37 @@
+id: FAM6
+narrative: A GA4GH Pedigree of a child whose parents are first cousins
+date: "2022-06-23"
+individuals:
+  - id: GRANDMOTHER
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+  - id: GRANDFATHER
+    sex_assigned_at_birth: ASSIGNED_MALE
+  - id: MOTHER_OF_A
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+    egg_parent_individual_id: GRANDMOTHER
+    sperm_parent_individual_id: GRANDFATHER
+  - id: FATHER_OF_B
+    sex_assigned_at_birth: ASSIGNED_MALE
+    egg_parent_individual_id: GRANDMOTHER
+    sperm_parent_individual_id: GRANDFATHER
+  - id: PARENT_A
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+    egg_parent_individual_id: MOTHER_OF_A
+  - id: PARENT_B
+    sex_assigned_at_birth: ASSIGNED_MALE
+    sperm_parent_individual_id: FATHER_OF_B
+  - id: CHILD
+    egg_parent_individual_id: PARENT_A
+    sperm_parent_individual_id: PARENT_B
+relationships:
+  - individual: PARENT_A
+    relative: PARENT_B
+    social_legal_relationship:
+      - code: "KIN:026"
+        label: isPartnerOf
+        system: "http://purl.org/ga4gh/kin.owl"
+        version: "2026-12-22"
+    consanguinity: true
+    consanguinity_note: First cousins
+index_patients:
+  - CHILD

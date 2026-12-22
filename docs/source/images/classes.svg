@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 760" width="1700" height="760" role="img" aria-label="GA4GH Pedigree Conceptual Model — v1" font-family="Helvetica, Arial, sans-serif">
+<defs>
+<marker id="arrow2b5c8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b5c8a"/></marker>
+<marker id="arrow2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker>
+<marker id="arrowb8651b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b8651b"/></marker>
+<marker id="arrow5f6b7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5f6b7a"/></marker>
+</defs>
+<rect width="1700" height="760" fill="#ffffff"/>
+<text x="850.0" y="44" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f3b57">GA4GH Pedigree Conceptual Model — v1</text>
+<polyline points="1280,229 1230,229 1230,90 420,90 420,130" fill="none" stroke="#2b5c8a" stroke-width="1.8" marker-end="url(#arrow2b5c8a)"/>
+<text x="950" y="82" text-anchor="middle" font-size="12.5" fill="#2b5c8a">individuals 0..*</text>
+<polyline points="1280,255 1140,255" fill="none" stroke="#2b5c8a" stroke-width="1.8" marker-end="url(#arrow2b5c8a)"/>
+<text x="1210" y="273" text-anchor="middle" font-size="12.5" fill="#2b5c8a">relationships 0..*</text>
+<polyline points="760,173 620,173" fill="none" stroke="#5f6b7a" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#arrow5f6b7a)"/>
+<text x="690" y="168" text-anchor="middle" font-size="12.5" fill="#5f6b7a">individual, relative → id</text>
+<polyline points="760,203 700,203 700,185 620,185" fill="none" stroke="#5f6b7a" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#arrow5f6b7a)"/>
+<polyline points="220,385 180,385 180,181 220,181" fill="none" stroke="#b8651b" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#arrowb8651b)"/>
+<text x="138" y="389" text-anchor="end" font-size="12.5" fill="#b8651b">egg parent → id</text>
+<polyline points="220,411 150,411 150,171 220,171" fill="none" stroke="#b8651b" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#arrowb8651b)"/>
+<text x="138" y="415" text-anchor="end" font-size="12.5" fill="#b8651b">sperm parent → id</text>
+<polyline points="420,502 420,560" fill="none" stroke="#2e7d4f" stroke-width="1.8" marker-end="url(#arrow2e7d4f)"/>
+<text x="430" y="535" text-anchor="start" font-size="12.5" fill="#2e7d4f">external_identifiers 0..*</text>
+<polyline points="950,398 950,560" fill="none" stroke="#2e7d4f" stroke-width="1.8" marker-end="url(#arrow2e7d4f)"/>
+<text x="960" y="483" text-anchor="start" font-size="12.5" fill="#2e7d4f">biological_relationship, social_legal_relationship 0..*</text>
+<rect x="220" y="130" width="400" height="372" fill="#ffffff" stroke="#2b5c8a" stroke-width="1.5"/>
+<rect x="220" y="130" width="400" height="34" fill="#2b5c8a"/>
+<text x="420.0" y="153" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Individual</text>
+<text x="232" y="182" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">id</text>
+<text x="568" y="182" text-anchor="end" font-size="12" fill="#52606d">string</text>
+<text x="608" y="182" text-anchor="end" font-size="12" fill="#7b8794">1..1</text>
+<rect x="221" y="190" width="398" height="26" fill="#f1f5f9"/>
+<text x="232" y="208" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">sex_assigned_at_birth</text>
+<text x="568" y="208" text-anchor="end" font-size="12" fill="#52606d">SexAssignedAtBirth</text>
+<text x="608" y="208" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<text x="232" y="234" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">gender_identity</text>
+<text x="568" y="234" text-anchor="end" font-size="12" fill="#52606d">GenderIdentity</text>
+<text x="608" y="234" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<rect x="221" y="242" width="398" height="26" fill="#f1f5f9"/>
+<text x="232" y="260" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">name</text>
+<text x="568" y="260" text-anchor="end" font-size="12" fill="#52606d">string</text>
+<text x="608" y="260" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<text x="232" y="286" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">date_of_birth</text>
+<text x="568" y="286" text-anchor="end" font-size="12" fill="#52606d">string</text>
+<text x="608" y="286" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<rect x="221" y="294" width="398" height="26" fill="#f1f5f9"/>
+<text x="232" y="312" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">age</text>
+<text x="568" y="312" text-anchor="end" font-size="12" fill="#52606d">TimeElement</text>
+<text x="608" y="312" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<text x="232" y="338" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">population_descriptors</text>
+<text x="568" y="338" text-anchor="end" font-size="12" fill="#52606d">OntologyClass</text>
+<text x="608" y="338" text-anchor="end" font-size="12" fill="#7b8794">0..*</text>
+<rect x="221" y="346" width="398" height="26" fill="#f1f5f9"/>
+<text x="232" y="364" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">life_status</text>
+<text x="568" y="364" text-anchor="end" font-size="12" fill="#52606d">LifeStatus</text>
+<text x="608" y="364" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<text x="232" y="390" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">egg_parent_individual_id</text>
+<text x="568" y="390" text-anchor="end" font-size="12" fill="#52606d">string</text>
+<text x="608" y="390" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<rect x="221" y="398" width="398" height="26" fill="#f1f5f9"/>
+<text x="232" y="416" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">sperm_parent_individual_id</text>
+<text x="568" y="416" text-anchor="end" font-size="12" fill="#52606d">string</text>
+<text x="608" y="416" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<text x="232" y="442" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">external_identifiers</text>
+<text x="568" y="442" text-anchor="end" font-size="12" fill="#52606d">ExternalIdentifier</text>
+<text x="608" y="442" text-anchor="end" font-size="12" fill="#7b8794">0..*</text>
+<rect x="221" y="450" width="398" height="26" fill="#f1f5f9"/>
+<text x="232" y="468" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">egg_parent_evidence</text>
+<text x="568" y="468" text-anchor="end" font-size="12" fill="#52606d">RelationshipEvidence</text>
+<text x="608" y="468" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<text x="232" y="494" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">sperm_parent_evidence</text>
+<text x="568" y="494" text-anchor="end" font-size="12" fill="#52606d">RelationshipEvidence</text>
+<text x="608" y="494" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<rect x="760" y="130" width="380" height="268" fill="#ffffff" stroke="#2b5c8a" stroke-width="1.5"/>
+<rect x="760" y="130" width="380" height="34" fill="#2b5c8a"/>
+<text x="950.0" y="153" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Relationship</text>
+<text x="772" y="182" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">individual</text>
+<text x="1088" y="182" text-anchor="end" font-size="12" fill="#52606d">string</text>
+<text x="1128" y="182" text-anchor="end" font-size="12" fill="#7b8794">1..1</text>
+<rect x="761" y="190" width="378" height="26" fill="#f1f5f9"/>
+<text x="772" y="208" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">relative</text>
+<text x="1088" y="208" text-anchor="end" font-size="12" fill="#52606d">string</text>
+<text x="1128" y="208" text-anchor="end" font-size="12" fill="#7b8794">1..1</text>
+<text x="772" y="234" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">biological_relationship</text>
+<text x="1088" y="234" text-anchor="end" font-size="12" fill="#52606d">Coding</text>
+<text x="1128" y="234" text-anchor="end" font-size="12" fill="#7b8794">0..*</text>
+<rect x="761" y="242" width="378" height="26" fill="#f1f5f9"/>
+<text x="772" y="260" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">social_legal_relationship</text>
+<text x="1088" y="260" text-anchor="end" font-size="12" fill="#52606d">Coding</text>
+<text x="1128" y="260" text-anchor="end" font-size="12" fill="#7b8794">0..*</text>
+<text x="772" y="286" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">twin_group</text>
+<text x="1088" y="286" text-anchor="end" font-size="12" fill="#52606d">TwinType</text>
+<text x="1128" y="286" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<rect x="761" y="294" width="378" height="26" fill="#f1f5f9"/>
+<text x="772" y="312" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">consanguinity</text>
+<text x="1088" y="312" text-anchor="end" font-size="12" fill="#52606d">boolean</text>
+<text x="1128" y="312" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<text x="772" y="338" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">consanguinity_note</text>
+<text x="1088" y="338" text-anchor="end" font-size="12" fill="#52606d">string</text>
+<text x="1128" y="338" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<rect x="761" y="346" width="378" height="26" fill="#f1f5f9"/>
+<text x="772" y="364" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">biological_relationship_evidence</text>
+<text x="1088" y="364" text-anchor="end" font-size="12" fill="#52606d">RelationshipEvidence</text>
+<text x="1128" y="364" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<text x="772" y="390" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">social_legal_relationship_evidence</text>
+<text x="1088" y="390" text-anchor="end" font-size="12" fill="#52606d">RelationshipEvidence</text>
+<text x="1128" y="390" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<rect x="1280" y="130" width="340" height="216" fill="#ffffff" stroke="#2b5c8a" stroke-width="1.5"/>
+<rect x="1280" y="130" width="340" height="34" fill="#2b5c8a"/>
+<text x="1450.0" y="153" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Pedigree</text>
+<text x="1292" y="182" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">id</text>
+<text x="1568" y="182" text-anchor="end" font-size="12" fill="#52606d">string</text>
+<text x="1608" y="182" text-anchor="end" font-size="12" fill="#7b8794">1..1</text>
+<rect x="1281" y="190" width="338" height="26" fill="#f1f5f9"/>
+<text x="1292" y="208" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">index_patients</text>
+<text x="1568" y="208" text-anchor="end" font-size="12" fill="#52606d">string</text>
+<text x="1608" y="208" text-anchor="end" font-size="12" fill="#7b8794">0..*</text>
+<text x="1292" y="234" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">individuals</text>
+<text x="1568" y="234" text-anchor="end" font-size="12" fill="#52606d">Individual</text>
+<text x="1608" y="234" text-anchor="end" font-size="12" fill="#7b8794">0..*</text>
+<rect x="1281" y="242" width="338" height="26" fill="#f1f5f9"/>
+<text x="1292" y="260" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">relationships</text>
+<text x="1568" y="260" text-anchor="end" font-size="12" fill="#52606d">Relationship</text>
+<text x="1608" y="260" text-anchor="end" font-size="12" fill="#7b8794">0..*</text>
+<text x="1292" y="286" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">status</text>
+<text x="1568" y="286" text-anchor="end" font-size="12" fill="#52606d">PedigreeStatus</text>
+<text x="1608" y="286" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<rect x="1281" y="294" width="338" height="26" fill="#f1f5f9"/>
+<text x="1292" y="312" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">narrative</text>
+<text x="1568" y="312" text-anchor="end" font-size="12" fill="#52606d">string</text>
+<text x="1608" y="312" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<text x="1292" y="338" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">date</text>
+<text x="1568" y="338" text-anchor="end" font-size="12" fill="#52606d">string</text>
+<text x="1608" y="338" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<rect x="220" y="560" width="400" height="112" fill="#ffffff" stroke="#2b5c8a" stroke-width="1.5"/>
+<rect x="220" y="560" width="400" height="34" fill="#2b5c8a"/>
+<text x="420.0" y="583" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">ExternalIdentifier</text>
+<text x="232" y="612" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">external_id</text>
+<text x="568" y="612" text-anchor="end" font-size="12" fill="#52606d">string</text>
+<text x="608" y="612" text-anchor="end" font-size="12" fill="#7b8794">1..1</text>
+<rect x="221" y="620" width="398" height="26" fill="#f1f5f9"/>
+<text x="232" y="638" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">external_id_system</text>
+<text x="568" y="638" text-anchor="end" font-size="12" fill="#52606d">string</text>
+<text x="608" y="638" text-anchor="end" font-size="12" fill="#7b8794">1..1</text>
+<text x="232" y="664" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">external_system_endpoint</text>
+<text x="568" y="664" text-anchor="end" font-size="12" fill="#52606d">string</text>
+<text x="608" y="664" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<rect x="760" y="560" width="380" height="138" fill="#ffffff" stroke="#2b5c8a" stroke-width="1.5"/>
+<rect x="760" y="560" width="380" height="34" fill="#2b5c8a"/>
+<text x="950.0" y="583" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Coding</text>
+<text x="772" y="612" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">code</text>
+<text x="1088" y="612" text-anchor="end" font-size="12" fill="#52606d">string</text>
+<text x="1128" y="612" text-anchor="end" font-size="12" fill="#7b8794">1..1</text>
+<rect x="761" y="620" width="378" height="26" fill="#f1f5f9"/>
+<text x="772" y="638" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">label</text>
+<text x="1088" y="638" text-anchor="end" font-size="12" fill="#52606d">string</text>
+<text x="1128" y="638" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<text x="772" y="664" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">system</text>
+<text x="1088" y="664" text-anchor="end" font-size="12" fill="#52606d">string</text>
+<text x="1128" y="664" text-anchor="end" font-size="12" fill="#7b8794">1..1</text>
+<rect x="761" y="672" width="378" height="26" fill="#f1f5f9"/>
+<text x="772" y="690" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">version</text>
+<text x="1088" y="690" text-anchor="end" font-size="12" fill="#52606d">string</text>
+<text x="1128" y="690" text-anchor="end" font-size="12" fill="#7b8794">1..1</text>
+<text x="1280" y="560" font-size="13" font-weight="bold" fill="#1f2933">Legend</text>
+<line x1="1280" y1="582" x2="1328" y2="582" stroke="#2b5c8a" stroke-width="1.8" marker-end="url(#arrow2b5c8a)"/>
+<text x="1340" y="586" font-size="12.5" fill="#3e4c59">contains</text>
+<line x1="1280" y1="606" x2="1328" y2="606" stroke="#2e7d4f" stroke-width="1.8" marker-end="url(#arrow2e7d4f)"/>
+<text x="1340" y="610" font-size="12.5" fill="#3e4c59">embedded type</text>
+<line x1="1280" y1="630" x2="1328" y2="630" stroke="#5f6b7a" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#arrow5f6b7a)"/>
+<text x="1340" y="634" font-size="12.5" fill="#3e4c59">reference to an Individual by id</text>
+<line x1="1280" y1="654" x2="1328" y2="654" stroke="#b8651b" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#arrowb8651b)"/>
+<text x="1340" y="658" font-size="12.5" fill="#3e4c59">parent reference (the biological tree)</text>
+</svg>
