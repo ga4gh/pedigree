@@ -61,6 +61,7 @@ Current version: **v1 (draft)**
 **Shared types**
 - `Coding` added
 - `OntologyClass`, `TimeElement`, `Age`, `AgeRange`, `GestationalAge` and `TimeInterval` are identical to the Phenopackets v2 messages of the same name
+- `RelationshipEvidence` added (`REPORTED`, `DOCUMENTED`, `GENETICALLY_CONFIRMED`, `INFERRED`), with `egg_parent_evidence` and `sperm_parent_evidence` on `Individual` and `biological_relationship_evidence` and `social_legal_relationship_evidence` on `Relationship`, to say how a parent link or a relationship is known (proposed, under review)
 - `DataAbsentReason` added, with a companion `<field>_absent_reason` beside ten fields of `Individual` and `Relationship`, to say why a value is missing using HL7 data-absent-reason codes (proposed, under review)
 
 **Documentation and tooling**

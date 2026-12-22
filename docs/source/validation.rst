@@ -89,6 +89,16 @@ Absent reasons
 14. A field does not have both a value and an absent reason. The schema enforces this for every field whose value and absent reason are members of one ``oneof``; a JSON document that sets both does not parse. ``population_descriptors_absent_reason`` is checked separately: it is not set when ``population_descriptors`` has entries.
 #. An absent reason is one of the values of ``DataAbsentReason`` other than ``DATA_ABSENT_REASON_UNSPECIFIED``. See :doc:`pedigree-model`.
 
+Evidence
+--------
+
+.. note:: Proposed, under review
+
+16. An evidence value has the parent or the terms it describes. ``egg_parent_evidence`` is set only when ``egg_parent_individual_id`` is set, and ``sperm_parent_evidence`` only when ``sperm_parent_individual_id`` is set. ``biological_relationship_evidence`` is set only when ``biological_relationship`` has at least one term, and ``social_legal_relationship_evidence`` only when ``social_legal_relationship`` has at least one term.
+#. ``social_legal_relationship_evidence`` is not ``RELATIONSHIP_EVIDENCE_GENETICALLY_CONFIRMED``. A genetic test cannot confirm a social or legal relationship.
+
+A parent or a term with no evidence value is valid. It means that how the relationship is known was not stated; a receiver does not read it as "reported".
+
 
 Warnings
 ========

@@ -1,0 +1,36 @@
+id: COHORT-FAM-0172
+narrative: A family in a three-generation birth cohort. The father was named by the mother at enrolment and is not a participant.
+date: "2026-11"
+individuals:
+  - id: GRANDMOTHER
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+    external_identifiers:
+      - external_id: "P-000481"
+        external_id_system: "https://example.org/birth-cohort/participants"
+  - id: MOTHER
+    sex_assigned_at_birth: ASSIGNED_FEMALE
+    egg_parent_individual_id: GRANDMOTHER
+    egg_parent_evidence: RELATIONSHIP_EVIDENCE_GENETICALLY_CONFIRMED
+    external_identifiers:
+      - external_id: "P-000482"
+        external_id_system: "https://example.org/birth-cohort/participants"
+  - id: FATHER
+    sex_assigned_at_birth: ASSIGNED_MALE
+  - id: CHILD
+    date_of_birth: "2026-03"
+    egg_parent_individual_id: MOTHER
+    egg_parent_evidence: RELATIONSHIP_EVIDENCE_DOCUMENTED
+    sperm_parent_individual_id: FATHER
+    sperm_parent_evidence: RELATIONSHIP_EVIDENCE_REPORTED
+    external_identifiers:
+      - external_id: "P-000483"
+        external_id_system: "https://example.org/birth-cohort/participants"
+relationships:
+  - individual: MOTHER
+    relative: FATHER
+    social_legal_relationship:
+      - code: "KIN:026"
+        label: isPartnerOf
+        system: "http://purl.org/ga4gh/kin.owl"
+        version: "2026-12-22"
+    social_legal_relationship_evidence: RELATIONSHIP_EVIDENCE_REPORTED

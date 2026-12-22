@@ -363,6 +363,63 @@ The identifiers, ``Individual.age``, the relationship term fields and the fields
 In JSON the companion field is written like any other enum field, e.g. ``"genderIdentityAbsentReason": "DATA_ABSENT_REASON_NOT_ASKED"``. In FHIR the same codes are carried by the ``data-absent-reason`` extension; the mapping is defined in the FHIR Implementation Guide.
 
 
+.. _relationship-evidence:
+
+How a relationship is known
+===========================
+
+.. note:: Proposed, under review
+
+A Pedigree records each parent and each relationship as the source asserts it. An optional evidence value says on what basis: whether a father was named at enrolment, appears on a birth certificate, or was confirmed by genotyping. The value is one of the enumeration ``RelationshipEvidence``:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 46 54
+
+   * - Value
+     - Meaning
+   * - ``RELATIONSHIP_EVIDENCE_REPORTED``
+     - Stated by the person, a relative or a clinician, with no supporting record
+   * - ``RELATIONSHIP_EVIDENCE_DOCUMENTED``
+     - Supported by a record, for example a birth certificate or an adoption order
+   * - ``RELATIONSHIP_EVIDENCE_GENETICALLY_CONFIRMED``
+     - Supported by genetic testing
+   * - ``RELATIONSHIP_EVIDENCE_INFERRED``
+     - Worked out from other recorded facts, by a person or by software
+
+Four fields take an evidence value. Each is optional (0..1):
+
+.. list-table::
+   :header-rows: 1
+   :widths: 16 38 46
+
+   * - Concept
+     - Field
+     - Describes
+   * - Individual
+     - ``egg_parent_evidence``
+     - The link to ``egg_parent_individual_id``
+   * - Individual
+     - ``sperm_parent_evidence``
+     - The link to ``sperm_parent_individual_id``
+   * - Relationship
+     - ``biological_relationship_evidence``
+     - Every term in ``biological_relationship``
+   * - Relationship
+     - ``social_legal_relationship_evidence``
+     - Every term in ``social_legal_relationship``
+
+- **No value means "not stated".** The zero value, ``RELATIONSHIP_EVIDENCE_UNSPECIFIED``, is never written. A receiver must not read a missing value as "reported".
+- **A Relationship has two evidence fields** because one record can hold both a biological term and a social/legal term (a gestational carrier who later adopts the child), and the two are rarely known in the same way. Each field covers all the terms in its list.
+- **A social or legal relationship cannot be genetically confirmed.** ``RELATIONSHIP_EVIDENCE_GENETICALLY_CONFIRMED`` is not valid in ``social_legal_relationship_evidence``.
+- **An evidence value needs what it describes.** See the rules in :doc:`validation`.
+- **The Pedigree still keeps what the source asserts.** The model has no rule for choosing between conflicting claims. When genotyping disagrees with a reported parent, the sender decides what it asserts, and the disagreement is handled outside the Pedigree.
+- ``consanguinity`` and ``twin_group`` have no evidence value.
+- The values are not mapped to an external code system in this draft.
+
+Evidence values can reveal that reported and genetic parentage differ. See "Privacy" in :doc:`using-the-pedigree-model`.
+
+
 .. _enum-mappings:
 
 Mapping of enumerated values to code systems

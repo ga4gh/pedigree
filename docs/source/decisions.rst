@@ -21,11 +21,13 @@ Pedigree model
 Evidence for a relationship
 ---------------------------
 
-*Question:* should parentage, relationships and consanguinity say how they are known (reported, documented, confirmed by a test, computed), and what happens when an asserted and a computed value disagree?
+.. note:: Proposed, under review
 
-*Decision:* not in v1. A Pedigree records relationships as the source asserts them. The model has no evidence field, and "biological" means what the source reports as biological, not that it was confirmed by testing. Evidence, such as a test report, belongs in a linked record. When a computed relationship (for example, from genotypes) disagrees with the asserted one, the Pedigree carries the asserted one, and the discrepancy is handled outside the Pedigree.
+*Question:* should parentage and relationships say how they are known (reported, documented, confirmed by a test, worked out), and what happens when an asserted and a computed value disagree?
 
-*Why:* an evidence level on every fact needs a shared vocabulary and rules for conflict, and neither exists yet. The question was raised more than once in review and is the first candidate for a later version.
+*Decision:* an optional evidence value on each parent link and on each of the two relationship fields: ``REPORTED``, ``DOCUMENTED``, ``GENETICALLY_CONFIRMED`` or ``INFERRED`` (see :ref:`relationship-evidence`). No value means "not stated", never "reported". A Pedigree still records relationships as the source asserts them, and "biological" still means what the source reports as biological. There is no rule for choosing between conflicting claims: when a computed relationship (for example, from genotypes) disagrees with the asserted one, the sender decides what it asserts, and the discrepancy is handled outside the Pedigree. ``consanguinity`` and ``twin_group`` have no evidence value.
+
+*Why:* cohorts record relationships as declared at enrolment and confirm some of them later by genotyping, and need to say which is which. The question was raised at the December 2026 Connectathon and twice in review. An earlier draft left evidence out of v1 because a full treatment needs a shared vocabulary and conflict rules. Four values on the links themselves cover the cases reviewers described without either.
 
 Pregnancies that did not end in a live birth
 --------------------------------------------

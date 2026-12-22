@@ -46,6 +46,7 @@ Defines the ``Individual`` and ``ExternalIdentifier`` messages.
 - ``GenderIdentity`` enum — ``MAN``, ``WOMAN``, ``NONBINARY_GENDER_DIVERSE``, ``OTHER_GENDER``
 - ``LifeStatus`` enum — ``ALIVE``, ``DECEASED``
 - ``LifeStatus`` also has ``IN_UTERO`` (proposed, under review)
+- ``egg_parent_evidence`` and ``sperm_parent_evidence`` say how each parent link is known (proposed, under review)
 
 The two parent fields are the only way to state egg and sperm parentage. ``date_of_birth`` is a string holding an ISO 8601 date (``YYYY``, ``YYYY-MM`` or ``YYYY-MM-DD``).
 
@@ -57,6 +58,7 @@ Defines the ``Relationship`` message.
 
 - ``Relationship`` — links two individuals via ``biological_relationship`` and ``social_legal_relationship`` (each a list of ``Coding``, restricted to a declared subset of KIN), ``twin_group``, ``consanguinity`` and ``consanguinity_note``
 - ``TwinType`` enum — ``MONOZYGOTIC``, ``DIZYGOTIC``
+- ``biological_relationship_evidence`` and ``social_legal_relationship_evidence`` say how the terms in each field are known (proposed, under review)
 
 
 ``base.proto``

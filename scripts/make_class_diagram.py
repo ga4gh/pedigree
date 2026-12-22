@@ -39,6 +39,8 @@ CLASSES = {
         ("egg_parent_individual_id", "string", "0..1"),
         ("sperm_parent_individual_id", "string", "0..1"),
         ("external_identifiers", "ExternalIdentifier", "0..*"),
+        ("egg_parent_evidence", "RelationshipEvidence", "0..1"),
+        ("sperm_parent_evidence", "RelationshipEvidence", "0..1"),
     ]),
     "Relationship": (760, 130, 380, [
         ("individual", "string", "1..1"),
@@ -48,6 +50,8 @@ CLASSES = {
         ("twin_group", "TwinType", "0..1"),
         ("consanguinity", "boolean", "0..1"),
         ("consanguinity_note", "string", "0..1"),
+        ("biological_relationship_evidence", "RelationshipEvidence", "0..1"),
+        ("social_legal_relationship_evidence", "RelationshipEvidence", "0..1"),
     ]),
     "Pedigree": (1280, 130, 340, [
         ("id", "string", "1..1"),

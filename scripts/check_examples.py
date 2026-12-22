@@ -96,6 +96,10 @@ def check_rules(pedigree, kin):
         # has already rejected a document that sets both.
         if person.population_descriptors and person.population_descriptors_absent_reason:
             problems.append(f"Individual {person.id!r}: population_descriptors has entries and an absent reason")
+        # Evidence describes a parent link, so it needs the link (proposed, under review)
+        for parent in ("egg_parent", "sperm_parent"):
+            if getattr(person, parent + "_evidence") and not getattr(person, parent + "_individual_id"):
+                problems.append(f"Individual {person.id!r}: {parent}_evidence is set and {parent}_individual_id is not")
         for identifier in person.external_identifiers:
             if not (identifier.external_id and identifier.external_id_system):
                 problems.append(f"Individual {person.id!r}: an external identifier is missing a required field")
@@ -128,6 +132,13 @@ def check_rules(pedigree, kin):
         if pair in pairs:
             problems.append(f"{name}: more than one Relationship for this pair")
         pairs.add(pair)
+        # Evidence describes the terms of a field, so it needs at least one term (proposed, under review)
+        for field in SUBSET_FOR_FIELD:
+            if getattr(rel, field + "_evidence") and not getattr(rel, field):
+                problems.append(f"{name}: {field}_evidence is set and {field} has no terms")
+        evidence_values = rel.DESCRIPTOR.fields_by_name["social_legal_relationship_evidence"].enum_type.values_by_name
+        if rel.social_legal_relationship_evidence == evidence_values["RELATIONSHIP_EVIDENCE_GENETICALLY_CONFIRMED"].number:
+            problems.append(f"{name}: a social or legal relationship cannot be genetically confirmed")
         for field, subset in SUBSET_FOR_FIELD.items():
             codes = [term.code for term in getattr(rel, field)]
             for duplicate in sorted({c for c in codes if codes.count(c) > 1}):

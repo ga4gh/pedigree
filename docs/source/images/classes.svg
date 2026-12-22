@@ -18,11 +18,11 @@
 <text x="138" y="389" text-anchor="end" font-size="12.5" fill="#b8651b">egg parent → id</text>
 <polyline points="220,411 150,411 150,171 220,171" fill="none" stroke="#b8651b" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#arrowb8651b)"/>
 <text x="138" y="415" text-anchor="end" font-size="12.5" fill="#b8651b">sperm parent → id</text>
-<polyline points="420,450 420,560" fill="none" stroke="#2e7d4f" stroke-width="1.8" marker-end="url(#arrow2e7d4f)"/>
-<text x="430" y="509" text-anchor="start" font-size="12.5" fill="#2e7d4f">external_identifiers 0..*</text>
-<polyline points="950,346 950,560" fill="none" stroke="#2e7d4f" stroke-width="1.8" marker-end="url(#arrow2e7d4f)"/>
-<text x="960" y="457" text-anchor="start" font-size="12.5" fill="#2e7d4f">biological_relationship, social_legal_relationship 0..*</text>
-<rect x="220" y="130" width="400" height="320" fill="#ffffff" stroke="#2b5c8a" stroke-width="1.5"/>
+<polyline points="420,502 420,560" fill="none" stroke="#2e7d4f" stroke-width="1.8" marker-end="url(#arrow2e7d4f)"/>
+<text x="430" y="535" text-anchor="start" font-size="12.5" fill="#2e7d4f">external_identifiers 0..*</text>
+<polyline points="950,398 950,560" fill="none" stroke="#2e7d4f" stroke-width="1.8" marker-end="url(#arrow2e7d4f)"/>
+<text x="960" y="483" text-anchor="start" font-size="12.5" fill="#2e7d4f">biological_relationship, social_legal_relationship 0..*</text>
+<rect x="220" y="130" width="400" height="372" fill="#ffffff" stroke="#2b5c8a" stroke-width="1.5"/>
 <rect x="220" y="130" width="400" height="34" fill="#2b5c8a"/>
 <text x="420.0" y="153" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Individual</text>
 <text x="232" y="182" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">id</text>
@@ -63,7 +63,14 @@
 <text x="232" y="442" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">external_identifiers</text>
 <text x="568" y="442" text-anchor="end" font-size="12" fill="#52606d">ExternalIdentifier</text>
 <text x="608" y="442" text-anchor="end" font-size="12" fill="#7b8794">0..*</text>
-<rect x="760" y="130" width="380" height="216" fill="#ffffff" stroke="#2b5c8a" stroke-width="1.5"/>
+<rect x="221" y="450" width="398" height="26" fill="#f1f5f9"/>
+<text x="232" y="468" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">egg_parent_evidence</text>
+<text x="568" y="468" text-anchor="end" font-size="12" fill="#52606d">RelationshipEvidence</text>
+<text x="608" y="468" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<text x="232" y="494" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">sperm_parent_evidence</text>
+<text x="568" y="494" text-anchor="end" font-size="12" fill="#52606d">RelationshipEvidence</text>
+<text x="608" y="494" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<rect x="760" y="130" width="380" height="268" fill="#ffffff" stroke="#2b5c8a" stroke-width="1.5"/>
 <rect x="760" y="130" width="380" height="34" fill="#2b5c8a"/>
 <text x="950.0" y="153" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Relationship</text>
 <text x="772" y="182" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">individual</text>
@@ -90,6 +97,13 @@
 <text x="772" y="338" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">consanguinity_note</text>
 <text x="1088" y="338" text-anchor="end" font-size="12" fill="#52606d">string</text>
 <text x="1128" y="338" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<rect x="761" y="346" width="378" height="26" fill="#f1f5f9"/>
+<text x="772" y="364" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">biological_relationship_evidence</text>
+<text x="1088" y="364" text-anchor="end" font-size="12" fill="#52606d">RelationshipEvidence</text>
+<text x="1128" y="364" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
+<text x="772" y="390" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2933">social_legal_relationship_evidence</text>
+<text x="1088" y="390" text-anchor="end" font-size="12" fill="#52606d">RelationshipEvidence</text>
+<text x="1128" y="390" text-anchor="end" font-size="12" fill="#7b8794">0..1</text>
 <rect x="1280" y="130" width="340" height="216" fill="#ffffff" stroke="#2b5c8a" stroke-width="1.5"/>
 <rect x="1280" y="130" width="340" height="34" fill="#2b5c8a"/>
 <text x="1450.0" y="153" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Pedigree</text>

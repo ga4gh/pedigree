@@ -143,6 +143,14 @@ message Individual {
   // Zero or more external identifiers linking this individual to records
   // in external systems (e.g., EHR patient IDs, Phenopacket IDs).
   repeated ExternalIdentifier external_identifiers = 11;
+
+  // How the egg parent link is known (proposed, under review). Set only when
+  // egg_parent_individual_id is set. Not set means not stated.
+  RelationshipEvidence egg_parent_evidence = 22;
+
+  // How the sperm parent link is known (proposed, under review). Set only
+  // when sperm_parent_individual_id is set. Not set means not stated.
+  RelationshipEvidence sperm_parent_evidence = 23;
 }
 
 // Links an Individual to their identifier in an external system.

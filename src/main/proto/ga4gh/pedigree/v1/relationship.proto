@@ -90,4 +90,15 @@ message Relationship {
   // Free-text note providing additional detail about the consanguineous
   // relationship (e.g., "first cousins").
   string consanguinity_note = 7;
+
+  // How the biological_relationship terms are known (proposed, under review).
+  // One value for all the terms in the list. Set only when the list has at
+  // least one term. Not set means not stated.
+  RelationshipEvidence biological_relationship_evidence = 11;
+
+  // How the social_legal_relationship terms are known (proposed, under
+  // review). One value for all the terms in the list. Set only when the list
+  // has at least one term. RELATIONSHIP_EVIDENCE_GENETICALLY_CONFIRMED is not
+  // valid here: a genetic test cannot confirm a social or legal relationship.
+  RelationshipEvidence social_legal_relationship_evidence = 12;
 }

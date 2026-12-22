@@ -119,6 +119,17 @@ The proband was adopted in a closed adoption and does not know either biological
    :language: yaml
 
 
+A cohort family with a reported father
+--------------------------------------
+
+.. note:: Proposed, under review
+
+A family enrolled in a three-generation birth cohort. The grandmother and the mother are participants and have been genotyped, so the link between them is genetically confirmed. The child's mother is taken from the birth record. The father was named by the mother at enrolment and has not joined the study: his link to the child is reported, and he has no external identifier. A cohort has no proband, so ``index_patients`` is empty.
+
+.. literalinclude:: examples/cohort-reported-father.yaml
+   :language: yaml
+
+
 .. _checking-examples:
 
 Checking the examples

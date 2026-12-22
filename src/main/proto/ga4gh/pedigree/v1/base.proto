@@ -72,6 +72,25 @@ enum DataAbsentReason {
   DATA_ABSENT_REASON_NOT_APPLICABLE = 7;
 }
 
+// How a parent link or a relationship is known (proposed, under review).
+//
+// The value describes the basis of what the source asserts. It does not change
+// what is asserted: a Pedigree records each parent and each relationship as
+// the source states it.
+enum RelationshipEvidence {
+  // Not stated. A receiver must not read this as "reported".
+  RELATIONSHIP_EVIDENCE_UNSPECIFIED = 0;
+  // Stated by the person, a relative or a clinician, with no supporting
+  // record.
+  RELATIONSHIP_EVIDENCE_REPORTED = 1;
+  // Supported by a record, e.g. a birth certificate or an adoption order.
+  RELATIONSHIP_EVIDENCE_DOCUMENTED = 2;
+  // Supported by genetic testing.
+  RELATIONSHIP_EVIDENCE_GENETICALLY_CONFIRMED = 3;
+  // Worked out from other recorded facts, by a person or by software.
+  RELATIONSHIP_EVIDENCE_INFERRED = 4;
+}
+
 // An age expressed in ISO 8601 duration format (e.g., "P30Y2M" for 30 years and 2 months).
 message Age {
   string iso8601duration = 1;

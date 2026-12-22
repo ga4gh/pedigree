@@ -225,6 +225,7 @@ A pedigree can identify a family even when no single field identifies a person. 
 - A data-sharing profile may prohibit ``name``, ``date_of_birth`` and ``population_descriptors``. The sender leaves them out.
 - Where the receiver should see that a value exists and was withheld, the sender gives the ``masked`` absent reason in place of the value (see "Why a value is missing" in :doc:`pedigree-model`; proposed, under review). Where the gap itself should not be visible, the field is left out with no reason.
 - The sender is responsible for leaving out or redacting what it may not disclose. A receiver is never expected to redact what it was sent.
+- Evidence values (see :ref:`relationship-evidence`; proposed, under review) can reveal a difference between reported and genetic parentage, for example a reported father beside genetically confirmed relatives. An implementer needs a policy for who may see them and for what a system does when a test result contradicts a reported relationship.
 
 
 Pedigree Regulatory & Ethics Disclaimer
